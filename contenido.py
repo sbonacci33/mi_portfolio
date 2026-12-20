@@ -8,9 +8,10 @@ BALANCE = "trabajos/analisis/balance-tiktok-instagram"
 
 MENU = {
     "inicio": "Inicio",
-    "trabajos": "Proyectos",
+    "trabajos": "Estrategia",
+    "escritos": "Periodismo",
+    "producciones": "Audiovisuales",
     "articulos": "Investigación",
-    "producciones": "Producciones",
     "sobre_mi": "Perfil",
     "contacto": "Contacto",
 }
@@ -23,13 +24,13 @@ PAGINAS = {
         "inicio",
     ),
     "trabajos": (
-        "Proyectos",
+        "Estrategia y análisis",
         "Casos de comunicación pública, análisis de audiencias y desarrollo de herramientas para el monitoreo de medios.",
         "trabajos",
     ),
     "articulos": (
-        "Investigación",
-        "Docencia en la UNC, estudios sobre socialización política adolescente, medios autogestionados y comunicación en América Latina.",
+        "Investigación y publicaciones académicas",
+        "Artículos, capítulos de libro y ponencias en coautoría sobre cine, trabajo y comunicación. Investigación en curso y docencia en la UNC.",
         "articulos",
     ),
     "producciones": (
@@ -38,9 +39,9 @@ PAGINAS = {
         "producciones",
     ),
     "escritos": (
-        "Escritos",
-        "Una selección de mis notas y entrevistas en Cuchá sobre cultura, memoria y consumos de medios en Córdoba.",
-        "producciones",
+        "Periodismo en Cuchá",
+        "Notas, informes periodísticos y entrevistas que escribí para el medio digital Cuchá sobre cultura, memoria y consumo de medios.",
+        "escritos",
     ),
     "sobre_mi": (
         "Perfil",
@@ -64,7 +65,7 @@ CASOS = {
         "nombre": "Cuchá",
         "area": "Estrategia editorial",
         "imagen": "cucha",
-        "resumen": "Cómo usamos lo que aprendemos de nuestras audiencias para elegir las historias que contamos en Córdoba.",
+        "resumen": "Comparé 94 publicaciones con siete trimestres anteriores y propuse qué formatos y horarios probar.",
         "rol": "Cofundador y editor",
         "periodo": "Desde 2022",
         "titulo": "¿Qué historias encuentran público en Córdoba?",
@@ -75,7 +76,7 @@ CASOS = {
         "recursos": [
             ("Informe trimestral de Instagram", "PDF · Abril a junio de 2025", "docs/INFORME MÉTRICAS T2 CUCHÁ.pdf"),
             ("Informe de estrategia editorial", "PDF · Julio de 2023 a junio de 2025", "docs/Informe Metricas Instagram Junio 2023 - Julio 2025.pdf"),
-            ("Notas y entrevistas", "Selección de textos propios", "escritos"),
+            ("Periodismo en Cuchá", "Notas, informes y entrevistas que escribí para el medio", "escritos"),
             ("Sitio de Cuchá", "Medio digital de Córdoba", "https://cucha.com.ar/"),
             ("Instagram de Cuchá", "Publicaciones y videos", "https://www.instagram.com/cucha.cba/"),
         ],
@@ -84,7 +85,7 @@ CASOS = {
         "nombre": "Comunicación pública",
         "area": "Planificación institucional",
         "imagen": "instituciones",
-        "resumen": "Cómo distingo qué temas llegan a la agenda, qué voces aparecen y qué preguntas quedan abiertas.",
+        "resumen": "Distingo menciones, citas y entrevistas para que el equipo pueda decidir qué temas necesitan una respuesta.",
         "rol": "Equipo de comunicación",
         "periodo": "Desde 2026",
         "titulo": "¿Qué lugar ocupa una institución en la noticia?",
@@ -101,7 +102,7 @@ CASOS = {
         "nombre": "Buscador de menciones",
         "area": "Monitoreo de medios",
         "imagen": "menciones",
-        "resumen": "Una herramienta para rastrear cómo se habla de un tema y con qué palabras se lo asocia.",
+        "resumen": "Desarrollé un prototipo que reúne noticias y detecta qué palabras aparecen junto a un nombre.",
         "rol": "Proyecto personal",
         "periodo": "Prototipo",
         "titulo": "¿Qué se dice junto a un nombre?",
@@ -165,26 +166,96 @@ FORMACION = [
     ("Tablero de publicaciones", "Excel y Power Query · XLSX", "docs/ProyectoFinal_Bonacci_Santiago.xlsx"),
 ]
 
+# Cada ficha separa el enfoque del trabajo y los datos de publicación.
+# En la portada se muestra el título breve. En Investigación, la referencia completa.
 PUBLICACIONES = [
-    ("Espacio público y comunicación comunitaria", "2022 · Capítulo en Reivindicar el cambio. Con Nidia Abatedaga y María de los Ángeles Ordoñez.", "https://www.alaic.org/wp-content/uploads/2022/09/reivindicar_el_cambio-GT8-ALAIC-2022-1.pdf#page=345"),
-    ("Procesos de subjetivación y carácter de la conflictividad laboral en trabajadores de medios masivos de difusión", "2021 · Ponencia con Nidia Abatedaga. Jornadas de Sociología, UNCUYO.", "https://bdigital.uncuyo.edu.ar/ficha/17036"),
-    ("Comunicación y trabajo en el espacio público", "Investigación colectiva sobre prácticas comunicativas e identidades laborales en organizaciones autogestionadas. UNC.", "https://repositoriosdigitales.mincyt.gob.ar/vufind/Record/RDUUNC_7fb375eb57532efc5955b4df0f874be2"),
-    ("De la resistencia a la autoexplotación laboral", "2020 · Capítulo con Nidia Abatedaga en La producción colectiva y sus dilemas, pp. 34 a 43.", ""),
-    ("Pablo Trapero: la calle en el cine", "2014 · Toma Uno, n.º 3. Con Cristóbal Pécora y Juan José Ronco Rampulla.", "https://revistas.unc.edu.ar/index.php/toma1/article/download/9300/10022"),
+    {
+        "tipo": "Capítulo de libro",
+        "anio": 2022,
+        "titulo": "Espacio público y comunicación comunitaria",
+        "titulo_completo": "Potencialidad del espacio público proletario / contra hegemónico en los intersticios del espacio público burgués: producción y circulación de contenidos de comunicación comunitaria",
+        "aporte": "Estudiamos cómo circulan los relatos de medios y organizaciones comunitarias y en qué condiciones logran disputar un lugar en la conversación pública.",
+        "credito": "Con Nidia Abatedaga y María Ordoñez. En Reivindicar el cambio, Huvaití Ediciones, pp. 345 a 365.",
+        "enlace": "https://www.alaic.org/wp-content/uploads/2022/09/reivindicar_el_cambio-GT8-ALAIC-2022-1.pdf#page=345",
+        "accion": "Leer capítulo",
+    },
+    {
+        "tipo": "Ponencia",
+        "anio": 2021,
+        "titulo": "Conflictos laborales en los medios",
+        "titulo_completo": "Procesos de subjetivación y carácter de la conflictividad laboral en trabajadores de medios masivos de difusión",
+        "aporte": "Nos preguntamos qué ocurre cuando quienes trabajan en un medio cooperativo deben resolver un conflicto laboral y, a la vez, tomar decisiones sobre la organización.",
+        "credito": "Con Nidia Abatedaga. IV Jornadas de Sociología, Facultad de Ciencias Políticas y Sociales, Universidad Nacional de Cuyo.",
+        "enlace": "https://bdigital.uncuyo.edu.ar/ficha/17036",
+        "accion": "Ver ponencia",
+    },
+    {
+        "tipo": "Memorias de investigación",
+        "anio": 2020,
+        "titulo": "Comunicación y trabajo en el espacio público",
+        "titulo_completo": "Comunicación y trabajo en el espacio público: praxis comunicativa e identidades laborales de organizaciones mediáticas y no mediáticas autogestionadas",
+        "aporte": "Presentamos una línea de investigación sobre cómo se organizan los trabajadores y cómo cuentan su experiencia hacia afuera de sus organizaciones.",
+        "credito": "Con Nidia Abatedaga y María Ercilia Alaniz. Memorias del CIPeCo, Facultad de Ciencias de la Comunicación, UNC, pp. 97 a 105.",
+        "enlace": "https://archivo.fcc.unc.edu.ar/sites/default/files/archivos/memorias_cipeco_5_2.pdf#page=97",
+        "accion": "Leer trabajo",
+    },
+    {
+        "tipo": "Capítulo de libro",
+        "anio": 2020,
+        "titulo": "De la resistencia a la autoexplotación laboral",
+        "aporte": "Abordamos una tensión de la autogestión. El esfuerzo colectivo por sostener una fuente de trabajo puede llevar a extender la jornada y asumir más tareas.",
+        "credito": "Con Nidia Abatedaga. En La producción colectiva y sus dilemas, UNC y Universidad Nacional de Villa María, pp. 34 a 43.",
+        "enlace": "mailto:" + CORREO + "?subject=Consulta%20sobre%20el%20cap%C3%ADtulo%20De%20la%20resistencia%20a%20la%20autoexplotaci%C3%B3n%20laboral",
+        "accion": "Consultar por correo",
+    },
+    {
+        "tipo": "Artículo de revista",
+        "anio": 2014,
+        "titulo": "Pablo Trapero: la calle en el cine",
+        "aporte": "Analizamos cómo tres películas de Pablo Trapero representan las diferencias de clase a través de sus personajes, los espacios que habitan y sus conflictos.",
+        "credito": "Con Cristóbal Pécora y Juan José Ronco Rampulla. Toma Uno, n.º 3, Facultad de Artes, UNC, pp. 169 a 180.",
+        "enlace": "https://doi.org/10.55442/tomauno.n3.2014.9300",
+        "accion": "Leer artículo",
+    },
 ]
 
 NOTAS = [
-    ("¿Cuáles son los medios más consumidos por los cordobeses?", "Consumos culturales", "Qué lugar ocupan la radio, la televisión y las plataformas en la vida cotidiana de la ciudad.", "cuales-son-los-medios-mas-consumidos-por-los-cordobeses"),
-    ("A corazón abierto", "Entrevista", "Una conversación con la fotógrafa Julieta Cementerio sobre las cicatrices y las historias que cuentan los cuerpos.", "a-corazon-abierto-entrevista-a-la-fotografa-julieta-cementerio"),
-    ("Soberanía caminada", "Memoria", "María la Grande y el Gaucho Rivero, dos presencias en la historia de Malvinas.", "soberania-caminada-maria-la-grande-y-el-gaucho-rivero-dos-presencias-clave-en-la-historia-de-malvinas"),
-    ("La televisión, un medio vigente entre los cordobeses", "Audiencias", "Un recorrido por los hábitos de quienes siguen mirando televisión y también se informan en redes.", "la-television-un-medio-vigente-entre-los-cordobeses"),
+    {
+        "titulo": "¿Cuáles son los medios más consumidos por los cordobeses?",
+        "genero": "Periodismo de datos",
+        "fecha": "4 dic 2025",
+        "aporte": "A partir de un informe de la UNC sobre consumos culturales en 2021, expliqué con qué dispositivos se conectaban los cordobeses y cómo elegían informarse y entretenerse.",
+        "url": "https://cucha.com.ar/cuales-son-los-medios-mas-consumidos-por-los-cordobeses/",
+    },
+    {
+        "titulo": "Soberanía caminada: María “La Grande” y el Gaucho Rivero, dos presencias clave en la historia de Malvinas",
+        "genero": "Informe especial",
+        "fecha": "2 abr 2025",
+        "aporte": "Para contar la historia de Malvinas antes de 1982, reconstruí el paso de dos figuras del siglo XIX por las islas, la cacica tehuelche María la Grande y el Gaucho Rivero.",
+        "url": "https://cucha.com.ar/soberania-caminada-maria-la-grande-y-el-gaucho-rivero-dos-presencias-clave-en-la-historia-de-malvinas/",
+    },
+    {
+        "titulo": "La televisión, un medio vigente entre los cordobeses",
+        "genero": "Análisis de medios",
+        "fecha": "13 oct 2024",
+        "aporte": "Leí una encuesta de la UNC a 600 personas para explicar una aparente contradicción. El televisor seguía encendido en los hogares, aunque las noticias llegaban cada vez más por las redes.",
+        "url": "https://cucha.com.ar/la-television-un-medio-vigente-entre-los-cordobeses/",
+    },
+    {
+        "titulo": "A corazón abierto. Entrevista a la fotógrafa Julieta Cementerio",
+        "genero": "Entrevista",
+        "fecha": "28 sep 2022",
+        "aporte": "Entrevisté a la fotógrafa Julieta Cementerio sobre cómo una experiencia personal dio origen a Des/marcarse, su proyecto de retratos de mujeres con cicatrices.",
+        "url": "https://cucha.com.ar/a-corazon-abierto-entrevista-a-la-fotografa-julieta-cementerio/",
+    },
 ]
 
-# La clave de cada grupo coincide con la ruta del caso relacionado.
+# Cada grupo de videos se vincula con su caso mediante la misma clave de ruta.
 # Las cifras son referencias aportadas por Santiago. None indica que no hay cifra informada.
 PRODUCCIONES = {
     "cucha": {
         "nombre": "Cuchá",
+        "corto": "Cuchá",
         "cuenta": "cucha.cba",
         "enfoque": "Un baile de cuarteto puede ser el punto de partida para contar cómo operaba la censura. En Cuchá buscamos esas conexiones entre la vida cotidiana y los temas de la agenda pública.",
         "piezas": [
@@ -193,6 +264,7 @@ PRODUCCIONES = {
                 "texto": "La censura al cuarteto, el Mundial del 78 y la música que La Mona Jiménez mantuvo viva en los bailes de Córdoba.",
                 "tema": "Cultura y memoria",
                 "arte": "disco",
+                "en_caso": True,
                 "reel": "DLLepydPZ46",
                 "vistas": "660 mil",
             },
@@ -224,11 +296,12 @@ PRODUCCIONES = {
     },
     "comunicacion-publica": {
         "nombre": "Ministerio de Vinculación y Gestión Institucional",
+        "corto": "Ministerio",
         "cuenta": "minvinculacioncba",
         "enfoque": "A veces hace falta explicar cómo participar de un encuentro. Otras, dejar que quienes estuvieron ahí cuenten qué significó para ellos.",
         "piezas": [
             {
-                "titulo": "Somos Barrio",
+                "titulo": "Somos Barrio. Voces de vecinos",
                 "texto": "Vecinas y vecinos cuentan qué hace especial al lugar donde viven.",
                 "tema": "Voces del barrio",
                 "arte": "barrio",
@@ -236,7 +309,7 @@ PRODUCCIONES = {
                 "vistas": None,
             },
             {
-                "titulo": "Somos Barrio",
+                "titulo": "Somos Barrio. Instituciones",
                 "texto": "Las historias detrás de los espacios y las instituciones que crecen con el trabajo de quienes habitan cada barrio.",
                 "tema": "Instituciones barriales",
                 "arte": "espacios",
@@ -248,6 +321,7 @@ PRODUCCIONES = {
                 "texto": "La apertura del predio de FAdeA y la espera de los miles de peregrinos que se acercaron al encuentro.",
                 "tema": "Crónica",
                 "arte": "vigilia",
+                "en_caso": True,
                 "reel": "Dfial0rBdJN",
                 "vistas": "298 mil",
             },
@@ -256,6 +330,7 @@ PRODUCCIONES = {
                 "texto": "Una guía breve para quienes se preparaban para asistir al encuentro en Córdoba.",
                 "tema": "Información de servicio",
                 "arte": "guia",
+                "en_caso": True,
                 "reel": "DfYI2-sx2Gb",
                 "vistas": "43,6 mil",
             },
@@ -284,3 +359,15 @@ EXPERIENCIA = [
     ("2017 – presente", "Universidad Nacional de Córdoba", "Docente · Facultad de Ciencias de la Comunicación", "Teorías Sociológicas I y II. Coordinación de grupos, investigación y evaluación de trabajos finales de grado."),
     ("Desde 2015", "Enseñanza secundaria en Córdoba", "Docente de Comunicación y Ciencias Sociales", "Clases y proyectos sobre medios, cultura digital, sociología y comunicación de la ciencia."),
 ]
+
+
+# Índice y navegación entre secciones. Las cantidades se calculan a partir del archivo.
+AREAS = {
+    "trabajos": ("estrategia", "Estrategia y análisis", len(DESTACADOS), "casos"),
+    "escritos": ("periodismo", "Periodismo", len(NOTAS), "notas en Cuchá"),
+    "producciones": (
+        "audiovisuales", "Audiovisuales",
+        sum(len(grupo["piezas"]) for grupo in PRODUCCIONES.values()), "reels",
+    ),
+    "articulos": ("investigacion", "Investigación", len(PUBLICACIONES), "trabajos académicos"),
+}

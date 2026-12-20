@@ -1,11 +1,15 @@
 {% extends 'base.html' %}
-{% from 'componentes/utiles.html' import formatos, reel with context %}
+{% from 'componentes/utiles.html' import recorrido, reel with context %}
 {% block content %}
 <header class="title">
-  <h1>Audiovisuales<span class="period">.</span></h1>
-  <p>Una selección de producciones que organicé o en las que participé junto a los equipos de Cuchá y del Ministerio de Vinculación y Gestión Institucional de Córdoba.</p>
+  <div><p class="label">Coberturas y relatos en video</p><h1>Audiovisuales<span class="period">.</span></h1></div>
+  <div><p>Una selección de producciones que organicé o en las que participé junto a los equipos de Cuchá y del Ministerio de Vinculación y Gestión Institucional de Córdoba.</p>
+  <nav class="local-nav" aria-label="Videos por equipo">
+    {% for id, grupo in sitio.PRODUCCIONES.items() %}
+      <a href="#{{ id }}">{{ grupo.corto }} ({{ grupo.piezas|length }}) {{ flecha('down') }}</a>
+    {% endfor %}
+  </nav></div>
 </header>
-{{ formatos() }}
 {% for id, grupo in sitio.PRODUCCIONES.items() %}
 <section id="{{ id }}" class="film-group">
   <div class="film-intro">
@@ -31,4 +35,5 @@
     </div>
   </details>
 </aside>
+{{ recorrido('articulos') }}
 {% endblock %}

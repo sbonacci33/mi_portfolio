@@ -1,12 +1,18 @@
 {% extends 'base.html' %}
-{% from 'componentes/utiles.html' import listado with context %}
+{% from 'componentes/utiles.html' import publicaciones, recorrido with context %}
 {% block content %}
 <header class="title">
-  <h1>Investigación<span class="period">.</span></h1>
-  <p>Estudio los vínculos entre comunicación, cultura y política. Mi recorrido va del cine argentino y los medios autogestionados a las experiencias de los jóvenes en las plataformas digitales.</p>
+  <div><p class="label">Producción académica</p><h1>Investigación<span class="period">.</span></h1></div>
+  <div>
+    <p>Estudio cómo distintos grupos logran que sus historias lleguen al espacio público. Investigué la representación de las clases sociales en el cine y el trabajo en medios autogestionados.</p>
+    <a class="text-link repertoire" href="#en-curso">Investigación actual y docencia {{ flecha('down') }}</a>
+  </div>
 </header>
-<section class="feature blue">
-  <div><span class="label">En curso · Córdoba</span>
+<section aria-label="Publicaciones académicas y ponencias en coautoría" class="collection">
+  {{ publicaciones() }}
+</section>
+<section class="feature blue" id="en-curso">
+  <div><span class="label">Investigación en curso · Córdoba</span>
     <h2>¿A qué le llaman política los adolescentes?</h2>
   </div>
   <div>
@@ -18,14 +24,10 @@
   <div><span class="label">Universidad Nacional de Córdoba</span><h2>Docencia y doctorado</h2></div>
   <div class="prose">
     <p>Doy clases de Teorías Sociológicas I y II en la Facultad de Ciencias de la Comunicación. También acompaño y evalúo trabajos finales de grado. En el nivel secundario trabajo con problemas de comunicación, cultura y sociedad.</p>
-    <p>Curso el Doctorado en Estudios Sociales de América Latina en el Centro de Estudios Avanzados de la UNC. En el seminario Educación y Sociedad en América Latina escribí sobre escuela, hegemonía y socialización política adolescente en tiempos de plataformas digitales.</p>
+    <p>Entre 2018 y 2021 integré un proyecto de la UNC sobre prácticas de comunicación e identidades laborales en organizaciones autogestionadas.</p>
+    <p>Curso el Doctorado en Estudios Sociales de América Latina en el Centro de Estudios Avanzados de la UNC. Para un seminario del doctorado escribí sobre escuela, hegemonía y socialización política adolescente en tiempos de plataformas digitales.</p>
     <p>Otra línea de lectura es la relación entre inteligencia artificial y educación, en particular los usos y las percepciones de los docentes.</p>
   </div>
 </section>
-<section class="block split">
-  <div><span class="label">Archivo académico</span><h2>Publicaciones y ponencias</h2>
-    <p class="aside">Entre 2018 y 2021 integré un proyecto de la UNC sobre el trabajo y las identidades laborales en organizaciones autogestionadas. Varias de estas publicaciones nacieron de esa investigación colectiva.</p>
-  </div>
-  {{ listado(sitio.PUBLICACIONES) }}
-</section>
+{{ recorrido('sobre_mi') }}
 {% endblock %}

@@ -1,22 +1,25 @@
 {% extends 'base.html' %}
-{% from 'componentes/utiles.html' import proyectos, listado with context %}
+{% from 'componentes/utiles.html' import proyectos, listado, recorrido with context %}
 {% block content %}
 <header class="title">
-  <h1>Proyectos<span class="period">.</span></h1>
-  <p>¿Quién habla de un tema? ¿A quién le importa? ¿Qué hacemos con esa información? Estas preguntas guían mi trabajo en medios e instituciones.</p>
+  <div><p class="label">Comunicación y análisis de públicos</p><h1>Estrategia<span class="period">.</span></h1></div>
+  <div><p>En estos tres casos muestro qué necesitaba saber, con qué información trabajé y qué decisiones pude orientar. También comparto informes y proyectos de formación.</p>
+  <nav class="local-nav" aria-label="Otros trabajos"><a href="#informes">Informes {{ flecha('down') }}</a><a href="#herramientas">Herramientas {{ flecha('down') }}</a></nav></div>
 </header>
-<section aria-label="Casos seleccionados" class="collection">
+<section aria-label="Casos de estrategia y análisis" class="collection">
   {{ proyectos() }}
-  <a class="text-link repertoire" href="{{ enlace('producciones') }}">Ver producciones audiovisuales {{ flecha('right') }}</a>
 </section>
-<section class="block split">
-  <div><p class="label">Archivo</p><h2>Informes de audiencias</h2></div>
-  {{ listado([("Balance de campaña", "TikTok e Instagram · Noviembre de 2024 a octubre de 2025", sitio.BALANCE)] + sitio.CASOS.cucha.recursos[:2]) }}
+<section id="informes" class="block split">
+  <div><p class="label">Medios digitales</p><h2>Informes de audiencias</h2>
+    <p class="aside">Para definir qué resultados tomar como referencia, separé la actividad habitual de los períodos de campaña y comparé publicaciones de distintos formatos.</p>
+  </div>
+  {{ listado([("Balance de campaña", "Análisis de TikTok e Instagram · Noviembre de 2024 a octubre de 2025", sitio.BALANCE)] + sitio.CASOS.cucha.recursos[:2]) }}
 </section>
-<section class="block split">
-  <div><p class="label">Taller</p><h2>Formación técnica</h2>
-    <p class="aside">Ejercicios y proyectos de curso para explorar herramientas de análisis, visualización y desarrollo web.</p>
+<section id="herramientas" class="block split">
+  <div><p class="label">Formación técnica</p><h2>Herramientas de análisis</h2>
+    <p class="aside">Proyectos de curso en los que practiqué consultas a bases de datos, visualización y desarrollo de aplicaciones.</p>
   </div>
   {{ listado(sitio.FORMACION) }}
 </section>
+{{ recorrido('escritos') }}
 {% endblock %}

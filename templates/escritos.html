@@ -1,13 +1,20 @@
 {% extends 'base.html' %}
-{% from 'componentes/utiles.html' import articulos, formatos with context %}
+{% from 'componentes/utiles.html' import notas, recorrido with context %}
 {% block content %}
 <header class="title">
-  <h1>Escritos<span class="period">.</span></h1>
-  <p>Notas y entrevistas que escribí para Cuchá. Historias de Córdoba, investigaciones sobre los medios y conversaciones con quienes producen cultura.</p>
+  <div><p class="label">Cuchá · Notas y entrevistas</p><h1>Periodismo<span class="period">.</span></h1></div>
+  <p>En Cuchá participo de la definición de la agenda y escribo para lectores de Córdoba. En estas notas trabajé con investigaciones de la UNC, fuentes históricas y testimonios.</p>
 </header>
-{{ formatos() }}
-<section class="collection" aria-label="Selección de notas periodísticas">
-  {{ articulos() }}
-  <a class="btn" href="{{ enlace('cucha') }}">El proyecto Cuchá {{ flecha('right') }}</a>
+<section class="collection" aria-label="Notas periodísticas publicadas en Cuchá">
+  {{ notas() }}
 </section>
+<section class="block split">
+  <h2>Del dato a la noticia</h2>
+  <div class="prose">
+    <p>En una encuesta sobre consumo de televisión, la primera pregunta que me interesa es qué se cuenta como mirar televisión. ¿También entra quien usa el televisor para ver YouTube?</p>
+    <p>En la nota de 2024 sobre los hábitos de los cordobeses expliqué esa distinción. Ayuda a entender cómo pueden convivir el uso diario del televisor y la elección de las redes para informarse.</p>
+    <a class="text-link repertoire" href="{{ enlace('cucha') }}">Cómo analizamos la audiencia de Cuchá {{ flecha('right') }}</a>
+  </div>
+</section>
+{{ recorrido('producciones') }}
 {% endblock %}

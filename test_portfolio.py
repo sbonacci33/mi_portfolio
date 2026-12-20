@@ -4,7 +4,9 @@ from html.parser import HTMLParser
 import unittest
 
 from app import app
-from contenido import BALANCE, CV, PAGINAS, PRODUCCIONES
+from contenido import (
+    AREAS, BALANCE, CV, DESTACADOS, NOTAS, PAGINAS, PRODUCCIONES, PUBLICACIONES,
+)
 
 
 class Documento(HTMLParser):
@@ -61,6 +63,7 @@ class Portfolio(unittest.TestCase):
 
     def test_producciones(self):
         pagina = self.client.get("/producciones").text
+        portada = self.client.get("/").text
         enlaces = Documento(pagina).enlaces
         reels = []
         con_cifra = 0
@@ -71,13 +74,48 @@ class Portfolio(unittest.TestCase):
                 url = f'https://www.instagram.com/{grupo["cuenta"]}/reel/{pieza["reel"]}/'
                 self.assertIn(url, enlaces)
                 self.assertEqual(pagina.count(url), 1)
+                self.assertEqual(portada.count(url), 1)
+                if pieza.get("en_caso"):
+                    self.assertIn(url, caso.enlaces)
                 reels.append(url)
                 if pieza["vistas"]:
                     con_cifra += 1
                     self.assertIn(pieza["vistas"] + " reproducciones", pagina)
         self.assertEqual(len(reels), len(set(reels)))
         self.assertEqual(pagina.count(" reproducciones</small>"), con_cifra)
-        self.assertIn("/escritos", enlaces)
+        self.assertEqual(len(reels), AREAS["producciones"][2])
+
+    def test_indice_de_trabajos(self):
+        portada = self.client.get("/").text
+        enlaces = Documento(portada).enlaces
+        for ruta, (ancla, titulo, cantidad, unidad) in AREAS.items():
+            with self.subTest(area=titulo):
+                self.assertIn("#" + ancla, enlaces)
+                self.assertIn("/" + ruta, enlaces)
+                self.assertIn(f"{cantidad} {unidad}", portada)
+        for caso in DESTACADOS:
+            self.assertIn("/" + caso, enlaces)
+
+    def test_periodismo_e_investigacion(self):
+        portada = self.client.get("/").text
+        notas = self.client.get("/escritos").text
+        obras = self.client.get("/articulos").text
+        videos = Documento(self.client.get("/producciones").text)
+        for nota in NOTAS:
+            with self.subTest(nota=nota["titulo"]):
+                self.assertEqual(portada.count(nota["url"]), 1)
+                self.assertIn(nota["url"], notas)
+                self.assertIn(nota["aporte"], notas)
+                self.assertNotIn(nota["url"], obras)
+                self.assertNotIn(nota["url"], videos.enlaces)
+        for obra in PUBLICACIONES:
+            with self.subTest(obra=obra["titulo"]):
+                self.assertEqual(portada.count(obra["enlace"]), 1)
+                self.assertIn(obra["enlace"], obras)
+                self.assertIn(obra["credito"], obras)
+                self.assertIn(obra["tipo"], obras)
+                self.assertNotIn(obra["enlace"], notas)
+                self.assertNotIn(obra["enlace"], videos.enlaces)
 
     def test_cv(self):
         path = "/static/" + CV

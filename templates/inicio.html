@@ -1,5 +1,5 @@
 {% extends 'base.html' %}
-{% from 'componentes/utiles.html' import cv, proyectos, reel with context %}
+{% from 'componentes/utiles.html' import cv, proyectos, indice, encabezado, notas, reel, publicaciones with context %}
 {% block content %}
 <section class="hero">
   <div class="hero-copy">
@@ -7,39 +7,35 @@
     <h1>Santiago<br>Bonacci<span class="period">.</span></h1>
     <p class="intro">Soy comunicador social. Analizo la agenda pública y estudio audiencias para orientar la estrategia de medios e instituciones.</p>
     <div class="actions">
-      <a class="btn" href="#proyectos">Ver proyectos {{ flecha('down') }}</a>
+      <a class="btn" href="#proyectos">Ver trabajos {{ flecha('down') }}</a>
       {{ cv() }}
     </div>
   </div>
   {% include 'componentes/lamina.html' %}
 </section>
-<section class="block" id="proyectos">
-  <div class="section-head">
-    <h2>Proyectos destacados</h2>
-    <a class="text-link" href="{{ enlace('trabajos') }}">Ver todos {{ flecha('right') }}</a>
-  </div>
+{{ indice() }}
+<section class="work" id="estrategia">
+  {{ encabezado('trabajos', '¿Qué historias llegan a más gente? ¿Cuándo conviene responder a una noticia? Así uso los datos para orientar esas decisiones.', 'Ver informes y herramientas') }}
   {{ proyectos() }}
 </section>
-<section class="block focus">
-  <div>
-    <span class="label">Docencia e investigación</span>
-    <h2>¿Dónde empieza la política para los adolescentes?</h2>
-  </div>
-  <div>
-    <p>Soy docente de la Universidad Nacional de Córdoba y doctorando en Estudios Sociales de América Latina. Me interesa cómo los jóvenes interpretan lo que escuchan en casa, discuten en la escuela y ven en sus pantallas.</p>
-    <a href="{{ enlace('articulos') }}" class="text-link">Conocer mi investigación {{ flecha('right') }}</a>
-  </div>
+<section class="work" id="periodismo">
+  {{ encabezado('escritos', 'Notas y entrevistas que escribí para Cuchá, el medio digital que cofundé en Córdoba.', 'Cómo trabajé cada nota') }}
+  {{ notas(compacto=true) }}
 </section>
-<section class="block">
-  <div class="section-head">
-    <h2>Producciones</h2>
-    <a class="text-link" href="{{ enlace('producciones') }}">Ver todas {{ flecha('right') }}</a>
-  </div>
-  <div class="reels">
+<section class="work" id="audiovisuales">
+  {{ encabezado('producciones', 'Videos que organicé o en los que participé junto a los equipos de Cuchá y del Ministerio de Vinculación y Gestión Institucional.', 'Ver contexto y reproducciones') }}
+  <div class="film-index">
     {% for grupo in sitio.PRODUCCIONES.values() %}
-      {{ reel(grupo, grupo.piezas[0], portada=true) }}
+      {% for pieza in grupo.piezas %}{{ reel(grupo, pieza, compacto=true) }}{% endfor %}
     {% endfor %}
   </div>
-  <a class="text-link" href="{{ enlace('escritos') }}">Leer notas y entrevistas {{ flecha('right') }}</a>
 </section>
+<section class="work" id="investigacion">
+  {{ encabezado('articulos', 'Artículos, capítulos y ponencias que escribí en coautoría sobre medios, trabajo, cultura y espacio público.', 'Ver publicaciones y docencia') }}
+  {{ publicaciones(compacto=true) }}
+</section>
+<nav class="continue" aria-label="Más sobre Santiago">
+  <a href="#proyectos">{{ flecha('up') }} Índice de trabajos</a>
+  <a href="{{ enlace('sobre_mi') }}">Conocer mi perfil {{ flecha('right') }}</a>
+</nav>
 {% endblock %}
