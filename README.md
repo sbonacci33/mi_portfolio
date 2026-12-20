@@ -19,6 +19,7 @@ En Windows se puede activar el entorno con `.venv\Scripts\Activate.ps1` desde Po
 ## Actualizar el sitio
 
 - En `contenido.py` se editan las experiencias, el contacto, las publicaciones, los enlaces y los casos. La tupla `DESTACADOS` controla la selección de portada. Cada caso tiene un identificador estable que también define su dirección.
+- En `PRODUCCIONES` se agrupan los videos por proyecto. Cargá el identificador del reel y, si hay una cifra relevada, escribila en `vistas` sin la palabra "reproducciones". Si falta el dato, usá `None`. La portada destaca la primera pieza de cada grupo. Los afiches son motivos geométricos de `templates/componentes/afiche.html`.
 - Las plantillas de `templates/` contienen la presentación y los textos de las secciones. Las páginas individuales de proyecto comparten `caso.html`.
 - El gráfico de Cuchá usa los promedios de alcance por formato del informe del segundo trimestre de 2025. Al cambiar el período, revisá los valores, la escala, el texto y la fuente.
 - Al actualizar la experiencia, abrí `/cv` en Chromium y guardá la impresión como `static/docs/Santiago_Bonacci_CV.pdf` en A4, a escala 100 %, sin encabezados ni pies del navegador. Revisá que siga entrando en una página y que funcionen los enlaces.

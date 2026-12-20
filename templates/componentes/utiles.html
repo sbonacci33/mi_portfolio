@@ -45,3 +45,28 @@
   {% endfor %}
 </div>
 {%- endmacro %}
+
+{% macro formatos() -%}
+<nav class="formats" aria-label="Tipos de producción">
+  {% for key, nombre in [('producciones','Audiovisuales'), ('escritos', 'Escritos')] %}
+    <a href="{{ enlace(key) }}" {% if key == slug %}aria-current="page"{% endif %}>{{ nombre }}</a>
+  {% endfor %}
+</nav>
+{%- endmacro %}
+
+{% macro reel(grupo, pieza, portada=false) -%}
+<a class="reel" href="https://www.instagram.com/{{ grupo.cuenta }}/reel/{{ pieza.reel }}/" target="_blank" rel="noopener noreferrer">
+  <div class="reel-print">
+    {% include 'componentes/afiche.html' %}
+  </div>
+  <div class="reel-copy">
+    <span class="label">{{ ('Cuchá' if grupo.cuenta == 'cucha.cba' else 'Gobierno de Córdoba') if portada else pieza.tema }}</span>
+    <h3>{{ pieza.titulo }}</h3>
+    <p>{{ pieza.texto }}</p>
+    <div class="reel-link">
+      <span>Ver en Instagram {{ flecha() }}</span>
+      {% if pieza.vistas and not portada %}<small>{{ pieza.vistas }} reproducciones</small>{% endif %}
+    </div>
+  </div>
+</a>
+{%- endmacro %}

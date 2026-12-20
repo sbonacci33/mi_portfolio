@@ -10,7 +10,7 @@ MENU = {
     "inicio": "Inicio",
     "trabajos": "Proyectos",
     "articulos": "Investigación",
-    "escritos": "Escritos",
+    "producciones": "Producciones",
     "sobre_mi": "Perfil",
     "contacto": "Contacto",
 }
@@ -19,7 +19,7 @@ MENU = {
 PAGINAS = {
     "inicio": (
         "Comunicación y estrategia",
-        "Comunicador social y docente de la UNC en Córdoba, Argentina. Planificación institucional, análisis de públicos y estrategia editorial.",
+        "Comunicador social y docente de la UNC en Córdoba, Argentina. Análisis de la agenda pública, estudios de audiencias y planificación de la comunicación.",
         "inicio",
     ),
     "trabajos": (
@@ -32,10 +32,15 @@ PAGINAS = {
         "Docencia en la UNC, estudios sobre socialización política adolescente, medios autogestionados y comunicación en América Latina.",
         "articulos",
     ),
+    "producciones": (
+        "Producciones audiovisuales",
+        "Coberturas, historias de Córdoba y videos de servicio en los que participé con los equipos de Cuchá y del Ministerio de Vinculación y Gestión Institucional.",
+        "producciones",
+    ),
     "escritos": (
         "Escritos",
         "Una selección de mis notas y entrevistas en Cuchá sobre cultura, memoria y consumos de medios en Córdoba.",
-        "escritos",
+        "producciones",
     ),
     "sobre_mi": (
         "Perfil",
@@ -59,14 +64,14 @@ CASOS = {
         "nombre": "Cuchá",
         "area": "Estrategia editorial",
         "imagen": "cucha",
-        "resumen": "Cómo usamos los hábitos de la audiencia para planificar la cobertura de un medio cordobés.",
+        "resumen": "Cómo usamos lo que aprendemos de nuestras audiencias para elegir las historias que contamos en Córdoba.",
         "rol": "Cofundador y editor",
         "periodo": "Desde 2022",
         "titulo": "¿Qué historias encuentran público en Córdoba?",
         "intro": "Cofundé Cuchá con colegas de la comunicación. Elegimos qué investigar, buscamos fuentes y discutimos cómo contar historias de Córdoba. Parte de mi trabajo es volver sobre lo publicado para decidir dónde conviene poner nuestro tiempo.",
         "metodo": "Para el informe de Instagram del segundo trimestre de 2025, comparé 94 publicaciones con los siete trimestres anteriores. Separé los resultados por tema, formato, día y horario. Me interesaba distinguir una tendencia sostenida de los picos que puede generar un solo video.",
         "lectura": "El alcance medio de los videos cortos fue 2,5 veces el de las imágenes individuales. Entre las piezas con mejor respuesta aparecieron historias sobre el cuarteto y la memoria colectiva. El tema también pesa a la hora de interpretar la diferencia entre formatos.",
-        "decision": "Propuse reservar más espacio para el video corto, reforzar las publicaciones de los sábados y probar la franja de las 14. Para evaluar la prueba conviene comparar piezas de temas similares y revisar tanto el alcance como la participación.",
+        "decision": "Propuse reservar más espacio para el video corto, reforzar las publicaciones de los sábados y probar la franja de las 14. Para evaluar esa decisión, compararía historias de temas similares y revisaría tanto el alcance como la participación.",
         "recursos": [
             ("Informe trimestral de Instagram", "PDF · Abril a junio de 2025", "docs/INFORME MÉTRICAS T2 CUCHÁ.pdf"),
             ("Informe de estrategia editorial", "PDF · Julio de 2023 a junio de 2025", "docs/Informe Metricas Instagram Junio 2023 - Julio 2025.pdf"),
@@ -79,14 +84,14 @@ CASOS = {
         "nombre": "Comunicación pública",
         "area": "Planificación institucional",
         "imagen": "instituciones",
-        "resumen": "Del seguimiento de la agenda de medios a los informes que orientan el trabajo de un equipo de comunicación.",
+        "resumen": "Cómo distingo qué temas llegan a la agenda, qué voces aparecen y qué preguntas quedan abiertas.",
         "rol": "Equipo de comunicación",
         "periodo": "Desde 2026",
         "titulo": "¿Qué lugar ocupa una institución en la noticia?",
         "intro": "En el Ministerio de Vinculación y Gestión Institucional de la Provincia de Córdoba trabajo con equipos que conocen cada programa de primera mano. Verifico antecedentes, preparo contenidos y analizo cómo los medios retoman esos temas.",
         "metodo": "Para el seguimiento de prensa, registro el medio, la fecha, el enlace y el lugar que ocupa la voz institucional. Vuelvo a la nota original antes de clasificarla y separo las republicaciones. Una búsqueda por nombre también encuentra resultados que quedan fuera del informe.",
         "lectura": "Una entrevista y una mención al pasar suman una aparición cada una. La primera permite explicar una política y responder preguntas. La segunda puede limitarse a una línea en una crónica. Distinguirlas cambia la lectura de la cobertura.",
-        "decision": "En la síntesis para el equipo señalo qué temas llegaron a la agenda, qué preguntas se repiten y dónde falta información. A partir de esa lectura se puede preparar una respuesta, ampliar una nota o proponer una entrevista.",
+        "decision": "En los informes para el equipo señalo qué preguntas siguen abiertas. Para decidir cómo responderlas, importa saber quién las hace. En la cobertura de la visita del Papa, por ejemplo, una guía sobre qué llevar servía a quienes planeaban asistir. La crónica de la vigilia acercaba la experiencia de los peregrinos a quienes seguían el encuentro a distancia.",
         "recursos": [
             ("Buscador de menciones", "Prototipo personal de monitoreo web", "menciones"),
             ("Balance de una campaña digital", "Caso anterior · 2024 a 2025", BALANCE),
@@ -96,7 +101,7 @@ CASOS = {
         "nombre": "Buscador de menciones",
         "area": "Monitoreo de medios",
         "imagen": "menciones",
-        "resumen": "Un prototipo para encontrar menciones en la web y explorar las palabras que aparecen junto a ellas.",
+        "resumen": "Una herramienta para rastrear cómo se habla de un tema y con qué palabras se lo asocia.",
         "rol": "Proyecto personal",
         "periodo": "Prototipo",
         "titulo": "¿Qué se dice junto a un nombre?",
@@ -175,11 +180,101 @@ NOTAS = [
     ("La televisión, un medio vigente entre los cordobeses", "Audiencias", "Un recorrido por los hábitos de quienes siguen mirando televisión y también se informan en redes.", "la-television-un-medio-vigente-entre-los-cordobeses"),
 ]
 
-VIDEOS = [
+# La clave de cada grupo coincide con la ruta del caso relacionado.
+# Las cifras son referencias aportadas por Santiago. None indica que no hay cifra informada.
+PRODUCCIONES = {
+    "cucha": {
+        "nombre": "Cuchá",
+        "cuenta": "cucha.cba",
+        "enfoque": "Un baile de cuarteto puede ser el punto de partida para contar cómo operaba la censura. En Cuchá buscamos esas conexiones entre la vida cotidiana y los temas de la agenda pública.",
+        "piezas": [
+            {
+                "titulo": "El cuarteto en la dictadura",
+                "texto": "La censura al cuarteto, el Mundial del 78 y la música que La Mona Jiménez mantuvo viva en los bailes de Córdoba.",
+                "tema": "Cultura y memoria",
+                "arte": "disco",
+                "reel": "DLLepydPZ46",
+                "vistas": "660 mil",
+            },
+            {
+                "titulo": "#NiUnaMenos, a once años de la primera marcha",
+                "texto": "Registro de la movilización en Córdoba, en una producción conjunta de Cuchá y el Centro de Medios.",
+                "tema": "Cobertura",
+                "arte": "marcha",
+                "reel": "DZLbf5-TK14",
+                "vistas": None,
+            },
+            {
+                "titulo": "Exploración en el mar argentino",
+                "texto": "Un robot submarino desciende al cañón de Mar del Plata. Desde la superficie, científicos argentinos muestran la vida en el fondo del Atlántico Sur.",
+                "tema": "Divulgación científica",
+                "arte": "mar",
+                "reel": "DM5SjnJuOG5",
+                "vistas": "86,7 mil",
+            },
+            {
+                "titulo": "Marcha Federal Universitaria en Córdoba",
+                "texto": "Una recorrida entre quienes salieron a las calles de Córdoba en defensa de la universidad pública.",
+                "tema": "Cobertura",
+                "arte": "universidad",
+                "reel": "C6H4PfHxQka",
+                "vistas": "67,8 mil",
+            },
+        ],
+    },
+    "comunicacion-publica": {
+        "nombre": "Ministerio de Vinculación y Gestión Institucional",
+        "cuenta": "minvinculacioncba",
+        "enfoque": "A veces hace falta explicar cómo participar de un encuentro. Otras, dejar que quienes estuvieron ahí cuenten qué significó para ellos.",
+        "piezas": [
+            {
+                "titulo": "Somos Barrio",
+                "texto": "Vecinas y vecinos cuentan qué hace especial al lugar donde viven.",
+                "tema": "Voces del barrio",
+                "arte": "barrio",
+                "reel": "Db9Fi8ihvhh",
+                "vistas": None,
+            },
+            {
+                "titulo": "Somos Barrio",
+                "texto": "Las historias detrás de los espacios y las instituciones que crecen con el trabajo de quienes habitan cada barrio.",
+                "tema": "Instituciones barriales",
+                "arte": "espacios",
+                "reel": "DZcxpVruU2m",
+                "vistas": None,
+            },
+            {
+                "titulo": "Vigilia por la visita del papa León XIV",
+                "texto": "La apertura del predio de FAdeA y la espera de los miles de peregrinos que se acercaron al encuentro.",
+                "tema": "Crónica",
+                "arte": "vigilia",
+                "reel": "Dfial0rBdJN",
+                "vistas": "298 mil",
+            },
+            {
+                "titulo": "Qué llevar al encuentro con el Papa",
+                "texto": "Una guía breve para quienes se preparaban para asistir al encuentro en Córdoba.",
+                "tema": "Información de servicio",
+                "arte": "guia",
+                "reel": "DfYI2-sx2Gb",
+                "vistas": "43,6 mil",
+            },
+            {
+                "titulo": "Panaderías Sociales",
+                "texto": "Referentes de comedores y merenderos comparten lo que saben de panadería y producen en comunidad.",
+                "tema": "Vida comunitaria",
+                "arte": "pan",
+                "reel": "DbnnuvXOx-e",
+                "vistas": "12,6 mil",
+            },
+        ],
+    },
+}
+
+OTROS_VIDEOS_CUCHA = [
     ("TikTok · 01", "https://www.tiktok.com/@cucha.cordoba/video/7534335335875071238"),
     ("TikTok · 02", "https://www.tiktok.com/@cucha.cordoba/video/7498928102798658821"),
-    ("Instagram · 01", "https://www.instagram.com/cucha.cba/reel/DJrCWrou7J1/"),
-    ("Instagram · 02", "https://www.instagram.com/cucha.cba/reel/DLLepydPZ46/"),
+    ("Instagram", "https://www.instagram.com/cucha.cba/reel/DJrCWrou7J1/"),
 ]
 
 EXPERIENCIA = [

@@ -1,0 +1,73 @@
+{# Motivos gráficos del portfolio, independientes de las portadas de Instagram. #}
+<svg aria-hidden="true" viewBox="0 0 120 150" fill="currentColor">
+  {% if pieza.arte == 'disco' %}
+    <path fill="var(--red)" d="M0 0h120v150H0z"/>
+    <circle r="63" cx="71" cy="67"/>
+    <g fill="none" stroke="var(--paper)" stroke-width=".65">
+      {% for n in range(29,60,5) %}<circle r="{{ n }}" cx="71" cy="67"/>{% endfor %}
+    </g>
+    <circle r="22" cx="71" cy="67" fill="var(--yellow)"/>
+    <circle r="4" cx="71" cy="67"/>
+    <path d="M-10 128 40 78" stroke="var(--paper)" stroke-width="6"/>
+    <path d="M25 84 41 68 51 78 35 94Z" fill="var(--paper)"/>
+  {% elif pieza.arte == 'marcha' %}
+    <path fill="#a28ae7" d="M0 0h120v150H0z"/>
+    <circle r="45" cy="69" cx="59" fill="var(--paper)"/>
+    <g transform="rotate(-16 60 75)">
+      <path d="M-5 55h28l53-24v71L23 78H-5zM19 76h18l6 30H26Z"/>
+      <path stroke="currentColor" stroke-width="5" d="M84 48l24-16M86 66h31M84 84l24 16"/>
+    </g>
+    <path d="M0 133h120v17H0z"/>
+  {% elif pieza.arte == 'mar' %}
+    <path fill="var(--blue)" d="M0 0h120v150H0z"/>
+    <circle cx="33" cy="30" r="17" fill="var(--yellow)"/>
+    <g fill="none" stroke="var(--paper)" stroke-width="2.5">
+      {% for y in range(51,143,11) %}<path d="M-10 {{ y }}q18 -18 36 0t36 0 36 0 36 0"/>{% endfor %}
+    </g>
+    <path d="m63 70 31 22-31 20z"/><circle cx="92" cy="92" r="20"/>
+    <circle cx="98" cy="87" r="4" fill="var(--paper)"/>
+  {% elif pieza.arte == 'universidad' %}
+    <path fill="var(--yellow)" d="M0 0h120v150H0z"/>
+    <circle r="45" cx="107" cy="32" fill="var(--red)"/>
+    <path d="M-10 60 50 23 113 60zM0 64h112v5H0zM0 125h112v7H0zM0 136h120v14H0z"/>
+    {% for x in range(3,105,23) %}<path d="M{{ x }} 73h14v48h-14z"/>{% endfor %}
+  {% elif pieza.arte == 'barrio' %}
+    <path fill="var(--yellow)" d="M0 0h120v150H0z"/>
+    <circle cx="79" cy="39" r="27" fill="var(--red)"/>
+    <path d="m-7 89 58-56 58 56z"/>
+    <path d="M2 89h98v61H2z" fill="var(--paper)"/>
+    <path d="M37 150v-32a14 14 0 0 1 28 0v32z" fill="var(--blue)"/>
+    <path d="M82 150V95a26 26 0 1 1 52 0v55z" fill="var(--red)"/>
+  {% elif pieza.arte == 'espacios' %}
+    <path fill="var(--blue)" d="M0 0h120v150H0z"/>
+    <path d="M6 127V59A64 64 0 0 1 70 -5v132Z" fill="var(--paper)"/>
+    <path d="M41 146V85a40 40 0 0 1 80 0v61z" fill="var(--yellow)"/>
+    <path d="M66 146V90a15 15 0 0 1 30 0v56zM0 130h60v7H0zm0 11h120v9H0z"/>
+    <circle cx="26" cy="76" r="12" fill="var(--red)"/>
+  {% elif pieza.arte == 'vigilia' %}
+    <path d="M0 0h120v150H0z"/>
+    <circle cx="60" cy="71" r="47" fill="var(--blue)"/>
+    <path d="M60 19C47 51 33 55 33 74a27 27 0 0 0 54 0c0-19-17-28-27-55" fill="var(--yellow)"/>
+    <path d="M60 59Q36 91 60 98Q84 91 60 59" fill="var(--red)"/>
+    <path d="M60 93v17" stroke="currentColor" stroke-width="3"/>
+    <path d="M40 110h40v42H40z" fill="var(--paper)"/>
+  {% elif pieza.arte == 'guia' %}
+    <path d="M0 0h120v150H0z" fill="var(--red)"/>
+    <g transform="rotate(12 60 75)">
+      <path d="M21 22h78v107H21z" fill="var(--paper)"/>
+      <path d="M42 16h36v15H42z"/>
+      {% for y in [52,79,106] %}
+      <path d="M31 {{ y }}l6 6 11-13" fill="none" stroke="var(--blue)" stroke-width="4"/>
+      <path d="M56 {{ y }}h33" stroke="currentColor" stroke-width="4"/>
+      {% endfor %}
+    </g>
+  {% elif pieza.arte == 'pan' %}
+    <path fill="var(--yellow)" d="M0 0h120v150H0z"/>
+    <g transform="rotate(32 60 75)">
+      <rect x="27" y="4" width="66" height="142" rx="33" fill="var(--red)"/>
+      {% for y in range(48,126,21) %}
+        <path d="M40 {{ y }}q8 -20 40 -20-8 20-40 20Z" fill="var(--paper)"/>
+      {% endfor %}
+    </g>
+  {% endif %}
+</svg>

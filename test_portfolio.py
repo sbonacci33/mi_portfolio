@@ -4,7 +4,7 @@ from html.parser import HTMLParser
 import unittest
 
 from app import app
-from contenido import BALANCE, CV, PAGINAS
+from contenido import BALANCE, CV, PAGINAS, PRODUCCIONES
 
 
 class Documento(HTMLParser):
@@ -46,14 +46,38 @@ class Portfolio(unittest.TestCase):
                     if href.startswith("#"):
                         self.assertIn(href[1:], ids)
                     elif not href.startswith(("https://", "mailto:", "/static/")):
-                        self.assertIn(href, rutas)
-                        destinos.add(href)
+                        destino, _, ancla = href.partition("#")
+                        self.assertIn(destino, rutas)
+                        if ancla:
+                            pagina = Documento(self.client.get(destino).text)
+                            self.assertIn(ancla, pagina.identificadores)
+                        destinos.add(destino)
         self.assertEqual(destinos, rutas)
 
     def test_enlaces_anteriores(self):
         for ruta in ("trabajos", "sintesis", "cucha", "articulos", "sobre_mi",
                      "cv", "contacto", BALANCE):
             self.assertEqual(self.client.get("/" + ruta).status_code, 200)
+
+    def test_producciones(self):
+        pagina = self.client.get("/producciones").text
+        enlaces = Documento(pagina).enlaces
+        reels = []
+        con_cifra = 0
+        for slug, grupo in PRODUCCIONES.items():
+            caso = Documento(self.client.get("/" + slug).text)
+            self.assertIn("/producciones#" + slug, caso.enlaces)
+            for pieza in grupo["piezas"]:
+                url = f'https://www.instagram.com/{grupo["cuenta"]}/reel/{pieza["reel"]}/'
+                self.assertIn(url, enlaces)
+                self.assertEqual(pagina.count(url), 1)
+                reels.append(url)
+                if pieza["vistas"]:
+                    con_cifra += 1
+                    self.assertIn(pieza["vistas"] + " reproducciones", pagina)
+        self.assertEqual(len(reels), len(set(reels)))
+        self.assertEqual(pagina.count(" reproducciones</small>"), con_cifra)
+        self.assertIn("/escritos", enlaces)
 
     def test_cv(self):
         path = "/static/" + CV

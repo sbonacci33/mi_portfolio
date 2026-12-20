@@ -45,6 +45,9 @@
     <p>{{ caso.lectura }}</p>
     <h3>{{ 'Alcance del prototipo' if slug == 'menciones' else 'Decisiones' }}</h3>
     <p>{{ caso.decision }}</p>
+    {% if slug in sitio.PRODUCCIONES %}
+    <a class="text-link repertoire" href="{{ enlace('producciones') }}#{{ slug }}">Ver videos {{ 'de Cuchá' if slug == 'cucha' else 'del Ministerio' }} {{ flecha('right') }}</a>
+    {% endif %}
   </div>
 </article>
 <section class="block split">
