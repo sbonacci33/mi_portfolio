@@ -1,41 +1,37 @@
-# Mi Portfolio Profesional
+# Santiago Bonacci · Comunicación y estrategia
 
-Este repositorio contiene el código fuente de mi portfolio desarrollado con **Flask**. El sitio muestra proyectos, artículos y trabajos vinculados a comunicación y análisis de datos.
+Portfolio en español de Argentina. Flask y Jinja renderizan las páginas en el servidor. La navegación, los casos y el CV funcionan sin JavaScript. El menú compacto se activa cuando el navegador admite JavaScript.
 
-## Tecnologías utilizadas
-- **Python** y **Flask** para el backend.
-- **HTML**, **CSS** y **Jinja2** para las plantillas.
-- **Bootstrap** para el diseño responsivo.
+## Desarrollo local
 
-## Estructura del proyecto
-```
-mi_portfolio/
-├── app.py              # Aplicación Flask
-├── requirements.txt    # Dependencias del proyecto
-├── static/             # Archivos estáticos (CSS, JS, imágenes)
-│   ├── css/
-│   ├── js/
-│   ├── assets/
-│   └── docs/
-└── templates/          # Plantillas HTML
+Usá Python 3.10 o posterior y ejecutá estos comandos desde la raíz del proyecto.
+
+```sh
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python -m unittest -v
+python -m flask --app app run
 ```
 
-## Cómo ejecutar el proyecto
-1. Clonar este repositorio.
-2. Crear un entorno virtual e instalar dependencias:
-   ```bash
-   python -m venv venv
-   source venv/bin/activate
-   pip install -r requirements.txt
-   ```
-3. Lanzar la aplicación:
-   ```bash
-   python app.py
-   ```
-4. Abrir `http://127.0.0.1:5000` en el navegador.
+En Windows se puede activar el entorno con `.venv\Scripts\Activate.ps1` desde PowerShell. Abrí [la portada local](http://127.0.0.1:5000/).
 
-## Sitio en producción
-El proyecto está disponible en PythonAnywhere: [https://sbonacci.pythonanywhere.com](https://sbonacci.pythonanywhere.com)
+## Actualizar el sitio
 
-## Créditos
-Sitio creado y mantenido por **Santiago Bonacci**.
+- En `contenido.py` se editan las experiencias, el contacto, las publicaciones, los enlaces y los casos. La tupla `DESTACADOS` controla la selección de portada. Cada caso tiene un identificador estable que también define su dirección.
+- Las plantillas de `templates/` contienen la presentación y los textos de las secciones. Las páginas individuales de proyecto comparten `caso.html`.
+- El gráfico de Cuchá usa los promedios de alcance por formato del informe del segundo trimestre de 2025. Al cambiar el período, revisá los valores, la escala, el texto y la fuente.
+- Al actualizar la experiencia, abrí `/cv` en Chromium y guardá la impresión como `static/docs/Santiago_Bonacci_CV.pdf` en A4, a escala 100 %, sin encabezados ni pies del navegador. Revisá que siga entrando en una página y que funcionen los enlaces.
+- La portada compartida en redes se guarda en `static/editorial/portfolio.jpg` (1200 × 630). Si cambia la presentación, actualizá también esa imagen.
+
+## Diseño y recursos
+
+La paleta y la tipografía se definen al comienzo de `static/style.css`. La lámina geométrica y el monograma son SVG. Las tres ilustraciones de proyectos son fotomontajes generados con IA para el sitio. Ilustran los temas y no documentan hechos ni edificios específicos. La fotografía de perfil, los logotipos, los certificados y los materiales de trabajo provienen del portfolio anterior.
+
+Space Grotesk, DM Sans y DM Mono se sirven localmente en formato WOFF2. Las licencias SIL Open Font License están en `static/fonts/`.
+
+## Alojamiento
+
+Se conserva el punto de entrada WSGI `from app import app as application` y las direcciones del sitio previo. El dominio de referencia es [sbonacci.pythonanywhere.com](https://sbonacci.pythonanywhere.com/). GitHub y el alojamiento tienen ciclos independientes. Para actualizar PythonAnywhere hay que sincronizar los archivos y las dependencias en el entorno configurado para la aplicación, y recargarla desde Web.
+
+Google Analytics se carga solo en el dominio de producción. La variable de entorno `GA4_ID` permite cambiar el identificador o desactivarlo con una cadena vacía.

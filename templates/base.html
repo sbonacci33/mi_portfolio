@@ -1,108 +1,69 @@
-<!DOCTYPE html>
-<html lang="es">
-    <head>
-        {% set GA_ID = GA4_ID or 'G-N8V35DFP2X' %}
-        {% if GA_ID %}
-        <!-- Google tag (gtag.js) -->
-        <script async src="https://www.googletagmanager.com/gtag/js?id={{ GA_ID }}"></script>
-        <script>
-            window.dataLayer = window.dataLayer || [];
-            function gtag(){dataLayer.push(arguments);}
-            gtag('js', new Date());
-            gtag('config', '{{ GA_ID }}');
-        </script>
-        {% endif %}
-        <meta charset="utf-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
-        <meta name="author" content="Santiago Bonacci" />
-        <title>{{ page_title|default('Mi Portfolio - Analista de Datos') }}</title>
-
-        <!-- Favicon -->
-        <link rel="icon" type="image/x-icon" href="{{ url_for('static', filename='assets/favicon.ico') }}" />
-
-        <!-- Bootstrap Icons -->
-        <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet" />
-
-        <link rel="preload" href="/static/fonts/NeueMontreal-Regular.woff2" as="font" type="font/woff2" crossorigin>
-        <!-- Fuente Google -->
-        <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
-
-        <!-- Estilos personalizados -->
-        <link href="{{ url_for('static', filename='css/styles.css') }}" rel="stylesheet" />
-        <link href="{{ url_for('static', filename='style.css') }}" rel="stylesheet" />
-
-        <!-- SEO básico -->
-        <meta name="description" content="{{ page_description|default('Portfolio de Santiago Bonacci: análisis de datos en comunicación digital, métricas, SEO y reporting.') }}">
-        <!-- Open Graph -->
-        <meta property="og:type" content="website">
-        <meta property="og:title" content="{{ og_title|default('Santiago Bonacci – Analista de Datos en Comunicación Digital') }}">
-        <meta property="og:description" content="{{ og_description|default('Comunicación + datos: métricas, SEO y reporting para decisiones en entornos digitales.') }}">
-        <meta property="og:image" content="{{ url_for('static', filename='assets/fondos_1.png', _external=True) }}">
-        <meta property="og:url" content="{{ request.url_root }}">
-        <!-- Twitter -->
-        <meta name="twitter:card" content="summary_large_image">
-        <meta name="twitter:title" content="{{ twitter_title|default(og_title|default('Santiago Bonacci – Analista de Datos en Comunicación Digital')) }}">
-        <meta name="twitter:description" content="{{ twitter_description|default(og_description|default('Comunicación + datos: métricas, SEO y reporting para decisiones en entornos digitales.')) }}">
-        <meta name="twitter:image" content="{{ url_for('static', filename='assets/fondos_1.png', _external=True) }}">
-    </head>
-    <body>
-        <!-- Navbar -->
-        <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
-            <div class="container">
-                <a class="navbar-brand" href="{{ url_for('index') }}">Portfolio Profesional</a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
-                        aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
-
-                <div class="collapse navbar-collapse" id="navbarNav">
-                    <ul class="navbar-nav ms-auto">
-                        <li class="nav-item">
-                            <a class="nav-link {% if request.endpoint == 'index' %}active{% endif %}" href="{{ url_for('index') }}">Inicio</a>
-                        </li>
-                        <li class="nav-item dropdown">
-                            <a class="nav-link dropdown-toggle {% if request.endpoint == 'render_page' and request.view_args.get('page') in ['sobre_mi','cv'] %}active{% endif %}" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Sobre mí</a>
-                            <ul class="dropdown-menu dropdown-menu-dark">
-                                <li><a class="dropdown-item" href="{{ url_for('render_page', page='sobre_mi') }}">Mi trayectoria</a></li>
-                                <li><a class="dropdown-item" href="{{ url_for('render_page', page='cv') }}">Mi CV</a></li>
-                            </ul>
-                        </li>
-                        <li class="nav-item dropdown">
-                            <a class="nav-link dropdown-toggle {% if request.endpoint == 'render_page' and request.view_args.get('page') in ['cucha','trabajos','sintesis','articulos'] %}active{% endif %}" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Trabajos</a>
-                            <ul class="dropdown-menu dropdown-menu-dark">
-                                <li><a class="dropdown-item" href="{{ url_for('render_page', page='cucha') }}">Cuchá</a></li>
-                                <li><a class="dropdown-item" href="{{ url_for('render_page', page='trabajos') }}">Análisis de datos</a></li>
-                                <li><a class="dropdown-item" href="{{ url_for('render_page', page='sintesis') }}">Síntesis Estratégica</a></li>
-                                <li><a class="dropdown-item" href="{{ url_for('render_page', page='articulos') }}">Artículos Académicos</a></li>
-                            </ul>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link {% if request.endpoint == 'render_page' and request.view_args.get('page') == 'contacto' %}active{% endif %}" href="{{ url_for('render_page', page='contacto') }}">Contacto</a>
-                        </li>
-                    </ul>
-                </div>
-            </div>
-        </nav>
-
-        <!-- Contenido principal -->
-        {% block content %}{% endblock %}
-
-        <!-- Footer -->
-        <footer class="py-5 bg-dark mt-5">
-            <div class="container px-5">
-                <p class="m-0 text-center text-white">
-                    © Santiago Bonacci | Comunicación política · Datos · Investigación · Córdoba, Argentina<br>
-                   <a href="mailto:sbonacci89@gmail.com" class="text-white">sbonacci89@gmail.com</a> ·
-
-                    
-                    <a href="https://www.linkedin.com/in/santiagobonacci/" target="_blank" class="text-white">LinkedIn</a>
-                </p>
-            </div>
-        </footer>
-
-        <!-- Bootstrap JS Bundle -->
-        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-        <!-- Scripts principales -->
-        <script defer src="{{ url_for('static', filename='js/analytics.js') }}"></script>
-    </body>
+{% from 'componentes/utiles.html' import flecha with context -%}
+<!doctype html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if seccion == 'inicio' %}Santiago Bonacci | {{ titulo }}{% else %}{{ titulo }} | Santiago Bonacci{% endif %}</title>
+  <meta name="author" content="Santiago Bonacci">
+  <meta name="description" content="{{ descripcion }}">
+  <meta name="theme-color" content="#f7f5ee">
+  <meta property="og:locale" content="es_AR">
+  <meta property="og:site_name" content="Santiago Bonacci">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Santiago Bonacci · {{ titulo }}">
+  <meta property="og:description" content="{{ descripcion }}">
+  <meta property="og:image" content="{{ url_for('static', filename='editorial/portfolio.jpg', _external=true) }}">
+  <meta property="og:image:alt" content="Santiago Bonacci. Comunicación, públicos y estrategia.">
+  <meta name="twitter:card" content="summary_large_image">
+  {% if seccion %}<link rel="canonical" href="{{ request.base_url }}">{% endif %}
+  <link rel="icon" href="{{ enlace('editorial/sb.svg') }}" type="image/svg+xml">
+  <link rel="preload" href="{{ url_for('static', filename='fonts/display.woff2') }}" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script src="{{ url_for('static', filename='js/scripts.js') }}" defer></script>
+  {% if ga_id %}
+  <script async src="https://www.googletagmanager.com/gtag/js?id={{ ga_id | urlencode }}"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments)}
+    gtag('js', new Date());
+    gtag('config', {{ ga_id | tojson }});
+  </script>
+  <script src="{{ url_for('static', filename='js/analytics.js') }}" defer></script>
+  {% endif %}
+</head>
+<body class="page-{{ seccion }}">
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<header class="mast wrap" id="arriba">
+  <a class="identity" href="{{ enlace('inicio') }}" aria-label="Santiago Bonacci, inicio">
+    <img alt="" src="{{ enlace('editorial/sb.svg') }}" width="84" height="44">
+  </a>
+  <button class="toggle" aria-expanded="false" aria-controls="menu" hidden>Menú <span></span></button>
+  <nav id="menu" aria-label="Principal">
+    {% for key, label in sitio.MENU.items() %}
+    <a class="nav-{{ key }}" href="{{ enlace(key) }}" {% if seccion == key %}aria-current="{{ 'page' if key == slug else 'true' }}"{% endif %}>{{ label }}{% if key == 'contacto' %} {{ flecha() }}{% endif %}</a>
+    {% endfor %}
+  </nav>
+</header>
+<main class="wrap" id="contenido">
+{% block content %}{% endblock %}
+</main>
+<footer>
+  <div class="wrap">
+    {% if seccion != 'contacto' %}
+    <div class="invitation">
+      <a href="{{ enlace('contacto') }}">Hablemos {{ flecha() }}</a>
+      <a class="email" href="mailto:{{ sitio.CORREO }}">{{ sitio.CORREO }}</a>
+    </div>
+    {% endif %}
+    <div class="credits">
+      <span>© Santiago Bonacci</span>
+      <a href="{{ enlace('cv') }}">Currículum</a>
+      <a href="{{ sitio.LINKEDIN }}" rel="noopener" target="_blank">LinkedIn {{ flecha() }}</a>
+      <a href="{{ sitio.GITHUB }}" rel="noopener" target="_blank">GitHub {{ flecha() }}</a>
+      <a href="#arriba">Arriba {{ flecha('up') }}</a>
+    </div>
+  </div>
+</footer>
+</body>
 </html>

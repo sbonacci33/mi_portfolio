@@ -1,46 +1,13 @@
-{% extends "base.html" %}
+{% extends 'base.html' %}
+{% from 'componentes/utiles.html' import listado with context %}
 {% block content %}
-
-<!-- Encabezado con fondo -->
-<header class="py-5 text-white header-bg-2">
-    <div class="container px-5 text-center">
-        <h1 class="display-4 fw-bold">Información de contacto</h1>
-        <p class="lead">¿Querés escribirme, consultarme o conectar profesionalmente?</p>
-    </div>
-</header>
-
-<!-- Sección de contacto -->
-<section class="py-5 bg-light">
-    <div class="container px-5">
-        <div class="row justify-content-center">
-            <div class="col-lg-6">
-                <div class="card shadow-sm border-0">
-                    <div class="card-body">
-                        <h5 class="card-title text-center mb-4">📬 Contacto directo</h5>
-                        <ul class="list-unstyled fs-5">
-                            <li class="mb-3">
-                                <strong>📞 Teléfono:</strong> <br>
-                                <a href="https://wa.me/5493513523722" target="_blank" class="text-decoration-none">+54 9 351 352-3722</a>
-                            </li>
-                            <li class="mb-3">
-                                <strong>📧 Correo electrónico:</strong> <br>
-                                <a href="mailto:sbonacci89@gmail.com" class="text-decoration-none">sbonacci89@gmail.com</a>
-                            </li>
-                            <li class="mb-3">
-                                <strong>🔗 LinkedIn:</strong> <br>
-                                <a href="https://www.linkedin.com/in/santiagobonacci/" target="_blank" class="text-decoration-none">/in/santiagobonacci</a>
-                            </li>
-                            <li>
-                                <strong>📷 Instagram:</strong> <br>
-                                <a href="https://www.instagram.com/santibonacci/" target="_blank" class="text-decoration-none">@santibonacci</a>
-                            </li>
-                        </ul>
-                        <p class="text-center mt-4">Estoy disponible para colaborar, asesorar o simplemente charlar sobre ideas 🚀</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
+<section class="contact">
+  <div>
+    <p class="label location">Córdoba, Argentina</p>
+    <h1>Hablemos<span class="period">.</span></h1>
+    <p class="intro">Si estás armando un equipo o querés conversar sobre un proyecto de comunicación, investigación o docencia, escribime.</p>
+    {{ listado([(sitio.CORREO, 'Correo electrónico', 'mailto:' + sitio.CORREO), ('LinkedIn', 'Trayectoria profesional', sitio.LINKEDIN), ('GitHub', 'Proyectos y código', sitio.GITHUB)]) }}
+  </div>
+  {% include 'componentes/lamina.html' %}
 </section>
-
 {% endblock %}

@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% from 'componentes/utiles.html' import articulos with context %}
+{% block content %}
+<header class="title">
+  <h1>Escritos<span class="period">.</span></h1>
+  <p>Notas y entrevistas que escribí para Cuchá. Historias de Córdoba, investigaciones sobre los medios y conversaciones con quienes producen cultura.</p>
+</header>
+<section class="collection" aria-label="Selección de notas periodísticas">
+  {{ articulos() }}
+  <a class="btn" href="{{ enlace('cucha') }}">El proyecto Cuchá {{ flecha('right') }}</a>
+</section>
+<section class="block split">
+  <h2>Trabajo audiovisual</h2>
+  <div class="prose">
+    <p>Una selección de videos que produje y edité para las redes de Cuchá.</p>
+    <div class="video-links">
+      {% for nombre, url in sitio.VIDEOS %}
+      <a class="text-link" href="{{ url }}" target="_blank" rel="noopener noreferrer">{{ nombre }} {{ flecha() }}</a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

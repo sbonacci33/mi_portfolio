@@ -1,171 +1,21 @@
-{% extends "base.html" %}
+{% extends 'base.html' %}
+{% from 'componentes/utiles.html' import proyectos, listado with context %}
 {% block content %}
-
-<!-- Header con fondo -->
-<header class="py-5 text-white text-center header-bg-2">
-    <div class="container px-5">
-        <h1 class="display-4 fw-bolder">Trabajos de Análisis de Datos</h1>
-        <p class="lead mb-0">Aplicaciones reales con Excel, Python, visualización y estrategia</p>
-    </div>
+<header class="title">
+  <h1>Proyectos<span class="period">.</span></h1>
+  <p>De la redacción de un medio al equipo de comunicación de un ministerio. Así uso la investigación y el análisis de audiencias para planificar qué comunicar, a quién y por qué.</p>
 </header>
-
-<!-- Sección de trabajos -->
-<section class="py-5 bg-light">
-    <div class="container px-5">
-        <div class="row justify-content-center mb-4">
-            <div class="col-lg-10">
-                <p class="lead mb-0">Proyectos que articulan comunicación política, análisis de datos y gestión pública. Incluyen tableros, informes de métricas, análisis de redes sociales, scripts de automatización y trabajos académicos.</p>
-            </div>
-        </div>
-        <div class="row justify-content-center">
-            <div class="col-lg-10">
-
-                <!-- Informe anual TikTok Instagram -->
-                <div class="card mb-5 shadow rounded border-0">
-                    <div class="card-body">
-                        <h4 class="card-title mb-3">Reporte de ventas en Power BI</h4>
-                        <p>
-                            Proyecto final de <strong>Power BI</strong> (diciembre 2025). Reporte interactivo conectado a un modelo de datos con tablas de Base de ventas, Territorio y Métodos de pago.
-                        </p>
-                        <ul>
-                            <li>📊 Visualizaciones para apoyar decisiones comerciales</li>
-                            <li>🧮 Cálculos y medidas construidas sobre el modelo</li>
-                            <li>🧭 Interactividad con filtros y segmentaciones</li>
-                        </ul>
-                        <p class="mt-4"><strong>Consigna:</strong> Construir un reporte de ventas con distintos gráficos que muestren de forma interactiva la información relevante para la toma decisiones basándose en las ventas y cálculos construidos previamente.</p>
-                        <a href="https://drive.google.com/file/d/1qG3JHPBuQopXvYI9t9dJHLuUqY795Cds/view" target="_blank" class="btn btn-outline-primary mt-3">📈 Ver proyecto</a>
-                        <p class="text-muted small mt-2 mb-0">Diciembre 2025</p>
-                    </div>
-                </div>
-
-                <!-- Informe anual TikTok Instagram -->
-                <div class="card mb-5 shadow rounded border-0">
-                    <div class="card-body">
-                        <h4 class="card-title mb-3">Resumen de Informe anual de TikTok e Instagram</h4>
-                        <p>
-                            Análisis del período noviembre 2024 – octubre 2025 de cuenta, donde se evalúan las principales métricas y características de seguidores para balance, síntesis y nueva estrategia digital.
-                        </p>
-                        <a href="{{ url_for('static', filename='docs/Balance anual TikTok Instagram.pdf') }}" target="_blank" class="btn btn-outline-primary mt-3">📄 Descargar Informe PDF</a>
-                        <p class="text-muted small mt-2 mb-0">Noviembre 2025</p>
-                    </div>
-                </div>
-
-                <!-- Informe métricas T2 2025 -->
-                <div class="card mb-5 shadow rounded border-0">
-                    <div class="card-body">
-                        <h4 class="card-title mb-3">Informe de Métricas de Instagram – T2 2025</h4>
-                        <p>
-                            Análisis del período abril-junio de 2025 comparado con los siete trimestres previos. Evalúa vistas, alcance, interacciones, tasa de interacción y seguidores ganados para optimizar la estrategia editorial.
-                        </p>
-                        <a href="{{ url_for('static', filename='docs/INFORME MÉTRICAS T2 CUCHÁ.pdf') }}" target="_blank" class="btn btn-outline-primary mt-3">📄 Descargar Informe PDF</a>
-                        <p class="text-muted small mt-2 mb-0">Agosto 2025</p>
-                    </div>
-                </div>
-
-                <!-- Dashboard Tableau -->
-                <div class="card mb-5 shadow rounded border-0">
-                    <div class="card-body">
-                        <h4 class="card-title mb-3">Dashboard de Rendimiento de Contenidos en Tableau</h4>
-                        <p>
-                            Elaborado a partir de un dataset generado con <strong>Inteligencia Artificial</strong>, este dashboard evalúa el rendimiento de las publicaciones según formato, temática y horario.
-                            También mide el impacto de la promoción y los llamados a la acción sobre visualizaciones, alcance e interacciones para optimizar la estrategia de contenidos.
-                        </p>
-                        <ul>
-                            <li>📊 Análisis por formato, temática y momento de publicación</li>
-                            <li>🚀 Evaluación de promociones y CTA</li>
-                            <li>🛠️ Parámetros, filtros y campos calculados para generar insights</li>
-                        </ul>
-                        <a href="https://public.tableau.com/app/profile/santiago.bonacci/viz/EntregaFinalSantiagoBonacci/Inicio" target="_blank" class="btn btn-outline-primary mt-3">📈 Ver dashboard</a>
-                        <p class="text-muted small mt-2 mb-0">Agosto 2025</p>
-                    </div>
-                </div>
-
-                <!-- Informe PDF -->
-                <div class="card mb-5 shadow rounded border-0">
-                    <div class="card-body">
-                        <h4 class="card-title mb-3">Informe Estratégico sobre Rendimiento en Instagram</h4>
-                        <p>
-                            Este informe fue elaborado por <strong>Síntesis Estratégica</strong> y analiza el desempeño del perfil de <code>@cucha.cba</code>
-                            entre julio 2023 y junio 2025, en base a métricas clave como alcance, engagement, tipos de contenido y horarios de publicación.
-                        </p>
-                        <ul>
-                            <li>📌 Comparativa de rendimiento trimestral</li>
-                            <li>📊 Indicadores estratégicos por categoría y formato</li>
-                            <li>🧭 Recomendaciones editoriales para próximos trimestres</li>
-                        </ul>
-
-                        <a href="{{ url_for('static', filename='docs/Informe Metricas Instagram Junio 2023 - Julio 2025.pdf') }}" target="_blank" class="btn btn-outline-primary mt-3">📄 Descargar Informe PDF</a>
-                        <p class="text-muted small mt-2 mb-0">Julio 2025</p>
-                    </div>
-                </div>
-
-                <!-- Proyecto automatización -->
-                <div class="card mb-5 shadow rounded border-0">
-                    <div class="card-body">
-                        <h4 class="card-title mb-3">Automatización con Python + IA</h4>
-                        <p>
-                            Script que automatiza el resumen de PDFs académicos y genera contenidos para redes sociales con asistencia de Inteligencia Artificial.
-                            Fue diseñado para acelerar tareas de divulgación y producción editorial.
-                        </p>
-                        <ul>
-                            <li>📎 Procesamiento y lectura de PDFs</li>
-                            <li>🧠 Integración con modelos de lenguaje para resumen</li>
-                            <li>📲 Generación de copies para redes</li>
-                        </ul>
-
-                        <a href="https://github.com/sbonacci33/TuPrimeraPagina-Bonacci" target="_blank" class="btn btn-outline-primary mt-3">🔗 Ver código en GitHub</a>
-                        <p class="text-muted small mt-2 mb-0">Junio 2025</p>
-                    </div>
-                </div>
-
-
-                <!-- Proyecto SQL -->
-                <div class="card mb-5 shadow rounded border-0">
-                    <div class="card-body">
-                        <h4 class="card-title mb-3">Análisis exploratorio con SQL</h4>
-                        <p>
-                            Trabajo práctico de SQL orientado a análisis de datos: consultas para limpieza, cruces, segmentación y construcción de indicadores útiles para comunicación y gestión.
-                        </p>
-                        <ul>
-                            <li>🧩 Consultas con filtros, joins y agregaciones</li>
-                            <li>📈 Métricas resumidas para diagnóstico</li>
-                            <li>🗂️ Organización de datos para reportes posteriores en BI</li>
-                        </ul>
-                        <p class="text-muted small mt-2 mb-0">2025</p>
-                    </div>
-                </div>
-
-                <!-- Proyecto Excel avanzado -->
-                <div class="card mb-4 shadow rounded border-0">
-                    <div class="card-body">
-                        <h4 class="card-title mb-3">Análisis Avanzado en Excel – Proyecto Final</h4>
-                        <p>
-                            Este proyecto fue desarrollado como trabajo final del curso de <strong>Excel Avanzado</strong> de Coderhouse.
-                            Consiste en el diseño de un dashboard interactivo que permite filtrar, explorar y tomar decisiones basadas en métricas reales.
-                        </p>
-
-                        <ul>
-                            <li>📌 Limpieza automática de datos con Power Query</li>
-                            <li>📊 Segmentaciones dinámicas y visualizaciones por categoría</li>
-                            <li>📈 Dashboard con filtros interactivos</li>
-                            <li>⏱️ Análisis temporal por franja horaria y tipo de contenido</li>
-                        </ul>
-
-                        <p class="mt-4"><strong>Resumen (Brief del Proyecto):</strong></p>
-                        <ul class="small">
-                            <li><strong>Objetivo:</strong> Evaluar el rendimiento del contenido, detectar patrones y crear un dashboard estratégico.</li>
-                            <li><strong>Metodología:</strong> Datos de Meta Business Suite procesados con Power Query y visualizados en Excel.</li>
-                            <li><strong>Preguntas clave:</strong> ¿Qué formatos rinden más? ¿Qué días y horarios son más efectivos? ¿Qué temáticas generan más interacción?</li>
-                        </ul>
-
-                        <a href="{{ url_for('static', filename='docs/ProyectoFinal_Bonacci_Santiago.xlsx') }}" target="_blank" class="btn btn-outline-primary mt-3">📥 Descargar Excel</a>
-                        <p class="text-muted small mt-2 mb-0">Junio 2025</p>
-                    </div>
-                </div>
-
-            </div>
-        </div>
-    </div>
+<section aria-label="Casos seleccionados" class="collection">
+  {{ proyectos() }}
 </section>
-
+<section class="block split">
+  <div><p class="label">Archivo</p><h2>Informes de audiencias</h2></div>
+  {{ listado([("Balance de campaña", "TikTok e Instagram · Noviembre de 2024 a octubre de 2025", sitio.BALANCE)] + sitio.CASOS.cucha.recursos[:2]) }}
+</section>
+<section class="block split">
+  <div><p class="label">Taller</p><h2>Formación técnica</h2>
+    <p class="aside">Ejercicios y proyectos de curso para explorar herramientas de análisis, visualización y desarrollo web.</p>
+  </div>
+  {{ listado(sitio.FORMACION) }}
+</section>
 {% endblock %}
