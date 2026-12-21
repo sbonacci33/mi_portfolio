@@ -1,11 +1,11 @@
 {% extends 'base.html' %}
-{% from 'componentes/utiles.html' import cv, proyectos, pdf, muestra with context %}
+{% from 'componentes/utiles.html' import cv, proyectos, descarga, herramientas with context %}
 {% block content %}
 <section class="hero">
   <div class="hero-copy">
     <p class="label location">Córdoba, Argentina</p>
     <h1>Santiago<br>Bonacci<span class="period">.</span></h1>
-    <p class="intro">Soy comunicador social y docente de la UNC. Analizo audiencias y planifico la comunicación de medios e instituciones.</p>
+    <p class="intro">Soy comunicador social. Analizo medios y audiencias para ayudar a equipos de prensa y redacciones a decidir qué comunicar, a quién y cuándo.</p>
     <div class="actions">
       <a class="btn" href="#proyectos">Ver trabajos {{ flecha('down') }}</a>
       {{ cv() }}
@@ -20,19 +20,25 @@
   </div>
   {{ proyectos() }}
 </section>
-<section class="block report-feature" id="informes">
-  {{ muestra() }}
-  <div>
-    <p class="label">Prensa y redes sociales</p>
-    <h2>Informes mensuales de redes y medios</h2>
-    <p>¿Se habla de lo mismo en los perfiles de una institución y en las noticias sobre ella? Comparo ambas conversaciones, identifico reclamos y propongo prioridades para el mes siguiente.</p>
-    <p class="source-line">Informe modelo · 9 páginas · Datos ilustrativos</p>
-    <div class="actions">
-      {{ pdf(sitio.MENSUAL, 'Descargar modelo', 'btn') }}
-      <a class="text-link" href="{{ enlace('trabajos') }}">Ver todos los informes {{ flecha('right') }}</a>
-    </div>
+<section class="block" id="informes">
+  <div class="section-head">
+    <h2>Informes</h2>
+    <a class="text-link" href="{{ enlace('trabajos') }}">Explorar informes {{ flecha('right') }}</a>
+  </div>
+  <div class="report-index">
+    {% for destino, ficha in sitio.INFORMES.items() %}
+    <article class="report-entry">
+      <a class="entry-title" href="{{ enlace('trabajos#' + destino) }}">
+        <span class="mini-print paper-{{ ficha.imagen }}"><img src="{{ enlace('editorial/' + ficha.imagen + '-1.webp') }}" width="707" height="1000" alt="" loading="lazy"></span>
+        <span><span class="label">{{ ficha.tipo }}</span><span class="entry-name">{{ ficha.titulo }} {{ flecha('right') }}</span></span>
+      </a>
+      <p>{{ ficha.resumen }}<small>{{ ficha.periodo }}</small></p>
+      <a class="text-link" href="{{ enlace(ficha.archivo) }}" download aria-label="Descargar PDF de {{ ficha.titulo }}">PDF {{ descarga() }}</a>
+    </article>
+    {% endfor %}
   </div>
 </section>
+{{ herramientas() }}
 <section class="feature blue research-feature">
   <div>
     <p class="label">Investigación y docencia · UNC</p>

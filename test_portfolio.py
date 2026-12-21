@@ -6,7 +6,8 @@ from urllib.parse import unquote, urlsplit
 
 from app import app
 from contenido import (
-    BALANCE, CUCHA_IG, CUCHA_WEB, CV, DESTACADOS, MENSUAL, NOTAS, PAGINAS,
+    AGENDA, BALANCE, COMENTARIOS, CUCHA_IG, CUCHA_WEB, CV, DESTACADOS,
+    HISTORICO, INFORMES, MENSUAL, NOTAS, PAGINAS, SINTESIS,
     PDF_BALANCE, PRODUCCIONES, PUBLICACIONES, TRIMESTRAL,
 )
 
@@ -126,14 +127,62 @@ class Portfolio(unittest.TestCase):
     def test_informes_y_cv(self):
         for archivo, rutas in [(CV, ("/", "/sobre_mi", "/cv")),
                                (MENSUAL, ("/", "/trabajos")),
+                               (AGENDA, ("/", "/trabajos")),
+                               (COMENTARIOS, ("/", "/trabajos")),
                                (PDF_BALANCE, ("/" + BALANCE,))]:
             for ruta in rutas:
                 pagina = Documento(self.client.get(ruta).text)
                 self.assertIn("/static/" + archivo, pagina.descargas)
-        for archivo in (MENSUAL, PDF_BALANCE, CV, TRIMESTRAL):
+        for archivo in (MENSUAL, PDF_BALANCE, CV, TRIMESTRAL, AGENDA, COMENTARIOS):
             with self.client.get("/static/" + archivo) as respuesta:
                 self.assertEqual(respuesta.mimetype, "application/pdf")
                 self.assertTrue(respuesta.data.startswith(b"%PDF"))
+
+    def test_muestras_y_acceso_directo(self):
+        portada = Documento(self.client.get("/").text)
+        detalle = self.client.get("/trabajos").text
+        for slug, ficha in INFORMES.items():
+            ruta = "/trabajos#" + slug
+            self.assertIn(ruta, portada.enlaces)
+            self.assertIn(ficha["titulo"], detalle)
+            self.assertIn(ficha["periodo"], detalle)
+            self.assertIn("/static/" + ficha["archivo"], portada.descargas)
+        for frase in ("Cada semana", "equipo de comunicación", "1.186 notas", "144 medios",
+                      "1.251 comentarios", "70 publicaciones", "datos ilustrativos"):
+            self.assertIn(frase, detalle)
+        for destino in ("agenda", "comentarios", "mensual"):
+            self.assertIn("/trabajos#" + destino,
+                          Documento(self.client.get("/comunicacion-publica").text).enlaces)
+
+    def test_formacion_y_portal(self):
+        for ruta in ("/", "/trabajos", "/sobre_mi"):
+            pagina = Documento(self.client.get(ruta).text)
+            self.assertIn("/sintesis", pagina.enlaces)
+            self.assertIn("Sobre mí", " ".join(pagina.texto))
+        perfil = self.client.get("/sobre_mi").text
+        for termino in ("Mundos E", "Coderhouse", "Comunicación Social",
+                        "Doctorado", "Ministerio", "Cuchá", "UNC", "SQL"):
+            self.assertIn(termino, perfil)
+        self.assertEqual(perfil.count('aria-label="Ver certificado de '), 4)
+        portal = Documento(self.client.get("/sintesis").text)
+        self.assertIn(SINTESIS, portal.enlaces)
+        self.assertIn("consulta", portal.identificadores)
+        urls = {unquote(urlsplit(url).path) for url in portal.enlaces}
+        for pdf in (AGENDA, COMENTARIOS, MENSUAL, TRIMESTRAL, PDF_BALANCE):
+            self.assertIn("/static/" + pdf, urls)
+
+    def test_audiencias_cucha(self):
+        pagina = self.client.get("/cucha").text
+        self.assertIn("informes periódicos", pagina)
+        self.assertIn("Muestras", pagina)
+        for dato in ("40 mil", "Diciembre de 2026", "Cifra aproximada", "Abril a junio de 2025",
+                     "Junio de 2023 a julio de 2025", "Primer trimestre de 2025", "último de 2024"):
+            self.assertIn(dato, pagina)
+        self.assertIn("40 mil seguidores", self.client.get("/").text)
+        self.assertLess(pagina.index("40 mil"), pagina.index("+140 %"))
+        urls = {unquote(urlsplit(url).path) for url in Documento(pagina).enlaces}
+        for pdf in (TRIMESTRAL, HISTORICO):
+            self.assertIn("/static/" + pdf, urls)
 
     def test_404(self):
         respuesta = self.client.get("/no-existe")

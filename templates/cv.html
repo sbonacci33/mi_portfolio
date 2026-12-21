@@ -1,5 +1,5 @@
 {% extends 'base.html' %}
-{% from 'componentes/utiles.html' import cv with context %}
+{% from 'componentes/utiles.html' import cv, certificados with context %}
 {% block content %}
 <article class="resume">
   <header>
@@ -25,19 +25,16 @@
     <h2>Formación</h2>
     <p><strong>Doctorado en Estudios Sociales de América Latina</strong> · Centro de Estudios Avanzados, UNC. En curso.</p>
     <p><strong>Licenciatura en Comunicación Social</strong> · UNC, 2013. Orientación audiovisual.</p>
-    <p><strong>Formación complementaria</strong> · Seminarios de posgrado en Antropología Social y formación en análisis de datos, visualización y programación.</p>
+    <p><strong>Formación complementaria</strong> · Seminarios de posgrado en Antropología Social.</p>
+    <p><strong>Análisis de datos</strong> · Mundos E y Coderhouse, 2025. Cursos certificados de Excel, Python, Tableau y Power BI en Coderhouse.</p>
   </section>
   <section>
     <h2>Métodos y herramientas</h2>
-    <p>Entrevistas, encuestas, grupos focales y métricas de audiencias. IA aplicada a la comunicación. Proyectos de formación con Excel, Power Query, Tableau, Power BI, Python y SQL.</p>
+    <p>Entrevistas, encuestas, grupos focales y métricas de audiencias. IA aplicada a la comunicación. Proyectos con Power Query, SQL y Django.</p>
   </section>
   <section class="web-only">
     <h2>Certificados de formación</h2>
-    <div class="video-links">
-      {% for nombre, archivo in [('Excel', 'Excel'), ('Power BI', 'Power BI'), ('Tableau', 'Tableu'), ('Python', 'Python')] %}
-      <a class="text-link" href="{{ enlace('assets/Certificado ' + archivo + '.png') }}" target="_blank" rel="noopener">{{ nombre }} {{ flecha() }}</a>
-      {% endfor %}
-    </div>
+    {{ certificados() }}
     <div class="actions">{{ cv(true) }} <a class="text-link" href="{{ enlace('trabajos') }}">Ver informes {{ flecha('right') }}</a></div>
   </section>
 </article>

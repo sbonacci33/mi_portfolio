@@ -10,14 +10,42 @@
   <div>
     <p>En 2022 cofundé Cuchá, un medio digital de Córdoba. Trabajo con el equipo en la agenda editorial, desde la elección de un tema y la búsqueda de fuentes hasta la edición de una nota o la producción de un video.</p>
     <nav class="local-nav" aria-label="Trabajos en Cuchá">
+      <a href="#audiencias">Audiencias {{ flecha('down') }}</a>
       <a href="#notas">Notas {{ flecha('down') }}</a>
       <a href="#videos">Videos {{ flecha('down') }}</a>
-      <a href="#audiencias">Audiencias {{ flecha('down') }}</a>
     </nav>
   </div>
 </header>
 {{ banner('cucha') }}
-<section class="band" id="notas">
+<section class="band" id="audiencias">
+  <div class="audience-intro">
+    <div class="audience-stat">
+      <strong>{{ sitio.CUCHA_SEGUIDORES }}</strong>
+      <a class="text-link" href="{{ sitio.CUCHA_IG }}" target="_blank" rel="noopener noreferrer">Seguidores en Instagram {{ flecha() }}</a>
+      <small class="caption">{{ sitio.CUCHA_CORTE }} · Cifra aproximada</small>
+    </div>
+    <div>
+      <h2>La comunidad de Cuchá</h2>
+      <p>Preparo informes periódicos de audiencia para el equipo editorial. Comparo temas, formatos y horarios para decidir qué historias retomar y cómo llegar a nuevos lectores.</p>
+      <p>El reel sobre la censura al cuarteto, por ejemplo, sumó <strong>1.097 seguidores</strong> en junio de 2025. Para distinguir el efecto de ese video del rendimiento habitual del medio, comparé el promedio de vistas del trimestre con la mediana.</p>
+    </div>
+  </div>
+  <figure class="comparison">
+    <figcaption>Crecimiento de los reels de Instagram · Primer trimestre de 2025 frente al último de 2024</figcaption>
+    <div class="numbers">
+      <div><strong>+140 %</strong><span>Visualizaciones</span><small>De 298.013 a 715.939</small></div>
+      <div><strong>+39 %</strong><span>Vistas por reel</span><small>De 27.092 a 37.681 en promedio</small></div>
+      <div><strong>+74 %</strong><span>Seguimientos registrados</span><small>De 1.879 a 3.269 en los reels con datos</small></div>
+    </div>
+    <p>Pasamos de 11 a 19 reels por trimestre. El promedio por video también creció en unas 10.600 vistas.</p>
+    <small class="caption">Fuente para ambos trimestres · Meta Business Suite. Hay datos de seguimientos en 10 de los 11 reels del primer período y en 18 de los 19 del segundo. El 74 % compara las altas atribuidas a esas piezas, sin descontar las bajas de la cuenta.</small>
+  </figure>
+  <div class="split report-list">
+    <div><h3>Muestras de los informes periódicos</h3><p class="aside">En el informe del segundo trimestre de 2025 analicé 94 publicaciones. El otro informe recorre la evolución de la audiencia desde junio de 2023 hasta julio de 2025.</p></div>
+    {{ listado(sitio.INFORMES_CUCHA) }}
+  </div>
+</section>
+<section class="block" id="notas">
   <div class="section-head"><h2>Notas y entrevistas</h2></div>
   {{ notas() }}
 </section>
@@ -35,26 +63,6 @@
       {% endfor %}
     </div>
   </details>
-</section>
-<section class="block" id="audiencias">
-  <div class="section-head">
-    <div><p class="label">Instagram de Cuchá</p><h2>Audiencias y decisiones editoriales</h2></div>
-    <p>Para decidir qué temas seguir y en qué formato, analizo cómo circulan las historias, cuántas personas llegan a ellas y cuáles atraen nuevos lectores.</p>
-  </div>
-  <figure class="comparison">
-    <figcaption>Reels de Instagram · Octubre a diciembre de 2024 frente a enero a marzo de 2025</figcaption>
-    <div class="numbers">
-      <div><strong>+140 %</strong><span>Visualizaciones</span><small>De 298.013 a 715.939</small></div>
-      <div><strong>+74 %</strong><span>Seguimientos registrados</span><small>De 1.879 a 3.269</small></div>
-      <div><strong>+39 %</strong><span>Vistas por reel</span><small>De 27.092 a 37.681 en promedio</small></div>
-    </div>
-    <p>Pasamos de publicar 11 reels a 19. También creció el promedio de vistas por pieza. En junio de 2025, el video sobre la censura al cuarteto sumó 1.097 seguidores en una sola publicación.</p>
-    <small class="caption">Datos de Meta Business Suite y del informe trimestral de Cuchá. Hay datos de seguimientos para 10 de los 11 reels del primer período y 18 de los 19 del segundo. La variación compara los seguimientos atribuidos a esas piezas, sin descontar las bajas de la cuenta.</small>
-  </figure>
-  <div class="split report-list">
-    <div><h3>Informes de audiencia</h3><p class="aside">En el informe de abril a junio de 2025 analicé 94 publicaciones. El video sobre el cuarteto explica buena parte del salto de junio. Por eso comparé el promedio con la mediana antes de proponer cambios en la programación.</p></div>
-    {{ listado(sitio.INFORMES_CUCHA) }}
-  </div>
 </section>
 {{ recorrido('comunicacion-publica') }}
 {% endblock %}

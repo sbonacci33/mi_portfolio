@@ -1,4 +1,4 @@
-# Santiago Bonacci · Comunicación y estrategia
+# Santiago Bonacci · Comunicación social y análisis de audiencias
 
 Portfolio en español de Argentina. Flask y Jinja renderizan las páginas en el servidor. La navegación, los informes y el CV funcionan sin JavaScript. El menú compacto se activa cuando el navegador admite JavaScript.
 
@@ -18,11 +18,13 @@ En Windows se puede activar el entorno con `.venv\Scripts\Activate.ps1` desde Po
 
 ## Actualizar el sitio
 
-- La portada presenta tres trabajos con imagen, el informe mensual y un bloque propio de investigación y docencia. En `contenido.py` se editan la navegación, los tres accesos de `DESTACADOS`, los enlaces y la experiencia.
+- La portada presenta tres áreas de trabajo, informes descargables, dos herramientas de análisis de datos y la actividad universitaria. En `contenido.py` se editan la navegación, los tres accesos de `DESTACADOS`, los enlaces y la experiencia.
 - En **Cuchá** (`/cucha`), la lista `NOTAS` contiene las notas y entrevistas. `PRODUCCIONES` reúne las piezas audiovisuales de cada equipo y su cifra de reproducciones cuando está disponible. Las ilustraciones se definen en `templates/componentes/afiche.html`.
+- La cifra aproximada de seguidores de Instagram proviene del cofundador. Se actualiza en `CUCHA_SEGUIDORES` y `CUCHA_CORTE`, independientemente de las comparaciones históricas y de la fecha de cada PDF.
 - El bloque de audiencias usa la hoja DATASET de `ProyectoFinal_Bonacci_Santiago.xlsx`. Filtra los reels de octubre a diciembre de 2024 y de enero a marzo de 2025. Los dos grupos suman 298.013 y 715.939 vistas para 11 y 19 piezas. Los seguimientos con dato suman 1.879 y 3.269. Falta una observación en cada período. La variación de cada indicador se redondea al entero más cercano.
 - En **Comunicación pública** (`/comunicacion-publica`) se presentan las experiencias, luego los análisis y por último las colaboraciones audiovisuales del Ministerio. Las rutas `/escritos` y `/producciones` mantienen disponibles los archivos enlazados desde versiones anteriores.
-- En **Informes** (`/trabajos`) se puede abrir o descargar el modelo de nueve páginas de `static/docs/Informe_mensual.pdf`. Al cambiar el PDF, renová las dos imágenes de muestra y el identificador de versión de los archivos. Los informes destinados a publicación deben preservar la reserva del cliente y aclarar cuándo los datos son ilustrativos.
+- En **Informes** (`/trabajos`), las fichas de `INFORMES` se comparten con la portada y el buscador. Las ediciones públicas de agenda y comentarios conservan el período y las bases de cada análisis. El informe de agenda se elabora semanalmente y la muestra de diciembre cubre del 6 al 18. El modelo mensual usa cifras ilustrativas. Para cambiar un PDF, renová las dos imágenes de muestra y la versión del archivo en `app.py`. Revisá antes los metadatos, las referencias a clientes y los enlaces a fuentes internas.
+- **Síntesis Estratégica** (`/sintesis`) enlaza al portal original y ofrece una demostración local de búsqueda por texto. Las fichas siguen siendo accesibles sin JavaScript. Los cuatro certificados, la formación y los ejercicios en datos están en `/sobre_mi#datos`.
 - En **Investigación y docencia** (`/articulos`) se presenta la investigación actual, la tarea docente y los trabajos académicos de `PUBLICACIONES` con título, año, autoría y referencia.
 - Al actualizar la experiencia, abrí `/cv` en Chromium y guardá la impresión como `static/docs/Santiago_Bonacci_CV.pdf` en A4, a escala 100 %, sin encabezados ni pies del navegador. Revisá que siga entrando en una página y que funcionen los enlaces.
 - La portada compartida en redes se guarda en `static/editorial/portfolio.jpg` (1200 × 630). Si cambia la presentación, actualizá también esa imagen.

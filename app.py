@@ -24,13 +24,14 @@ def globales():
 def enlace(destino):
     if destino.startswith(("https://", "mailto:")):
         return destino
-    if destino in (sitio.MENSUAL, sitio.CV, sitio.PDF_BALANCE):
-        return url_for("static", filename=destino, v="4")
+    if destino in (sitio.MENSUAL, sitio.CV, sitio.PDF_BALANCE, sitio.AGENDA, sitio.COMENTARIOS):
+        return url_for("static", filename=destino, v="5")
     if destino.startswith(("docs/", "assets/", "editorial/")):
         return url_for("static", filename=destino)
     if destino == "inicio":
         return url_for("index")
-    return url_for("pagina", slug=destino)
+    slug, _, ancla = destino.partition("#")
+    return url_for("pagina", slug=slug, _anchor=ancla or None)
 
 
 def vista(slug):

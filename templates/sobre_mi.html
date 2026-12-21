@@ -1,31 +1,84 @@
 {% extends 'base.html' %}
-{% from 'componentes/utiles.html' import cv with context %}
+{% from 'componentes/utiles.html' import cv, listado, certificados with context %}
 {% block content %}
 <header class="title">
-  <h1>Soy Santiago<span class="period">.</span></h1>
-  <p>Comunicador social, docente y cofundador de Cuchá. Vivo y trabajo en Córdoba, Argentina.</p>
+  <div><p class="label location">Santiago Bonacci · Córdoba, Argentina</p><h1>Sobre mí<span class="period">.</span></h1></div>
+  <div>
+    <p>Soy licenciado en Comunicación Social, cofundador de Cuchá y docente de la Universidad Nacional de Córdoba. Trabajo en comunicación pública y estudio cómo se forman las opiniones.</p>
+    <div class="actions">
+      {{ cv(true) }}
+      <a class="text-link" href="{{ enlace('cv') }}">Ver currículum {{ flecha('right') }}</a>
+    </div>
+  </div>
 </header>
 <section class="split biography">
   <div>
     <img class="portrait" src="{{ enlace('assets/sobremi.jpeg') }}" alt="Santiago Bonacci frente a una proyección de luces azules y violetas" width="959" height="508">
-    <div class="actions">
-      <a class="btn" href="{{ enlace('cv') }}">Ver currículum {{ flecha('right') }}</a>
-      {{ cv() }}
-    </div>
+    <nav class="local-nav" aria-label="Mi recorrido">
+      <a href="#trayectoria">Trayectoria {{ flecha('down') }}</a>
+      <a href="#formacion">Formación {{ flecha('down') }}</a>
+      <a href="#datos">Análisis de datos {{ flecha('down') }}</a>
+    </nav>
   </div>
   <div class="prose">
-    <h2>Cómo trabajo</h2>
-    <p>A veces, un tema que lleva días en las portadas apenas aparece en las conversaciones de un barrio. También pasa al revés. Entender esa distancia es una de las partes de mi trabajo que más disfruto.</p>
-    <p>En el Gobierno de Córdoba sigo la agenda de los medios. En Cuchá analizo qué historias encuentran lectores y participo de las decisiones editoriales. En las aulas de la UNC me interesa cómo se forman las opiniones y por qué algunas voces resultan más creíbles que otras.</p>
-    <p>He trabajado con entrevistas, encuestas y grupos focales. Me interesa contrastar lo que las personas cuentan con lo que aparece en los medios y en las plataformas. Cuando esas lecturas difieren, vuelvo a preguntar antes de recomendar qué comunicar, a quién y por qué canal.</p>
-    <p>Desde 2022 también asesoro a quienes escriben textos académicos. Trabajo sobre el método, la estructura del argumento y la edición del manuscrito.</p>
+    <h2>Qué puedo aportar</h2>
+    <p>En un informe sobre demandas en Córdoba me encontré con dos datos sobre un mismo lugar. Se había anunciado la ampliación de un camino. En los comentarios, los vecinos pedían agua potable.</p>
+    <p>Si hubiera mirado solo el mapa, habría parecido que el anuncio respondía al reclamo. Por eso combino el análisis de datos con la lectura de noticias y testimonios. También trabajo con entrevistas, encuestas y grupos focales.</p>
+    <p>Con esa información ayudo a los equipos a elegir prioridades, preparar una respuesta y planificar cómo contar lo que hacen.</p>
+    <a class="text-link repertoire" href="{{ enlace('trabajos#comentarios') }}">Leer el análisis de demandas {{ flecha('right') }}</a>
+  </div>
+</section>
+<section class="block" id="trayectoria">
+  <div class="section-head"><h2>Dónde trabajo</h2></div>
+  <article class="stage">
+    <div><p class="label">Comunicación pública</p><h3>Gobierno de Córdoba</h3></div>
+    <div class="prose">
+      <p>Trabajo en el equipo de comunicación del Ministerio de Vinculación y Gestión Institucional. Planifico coberturas con las áreas de gobierno, preparo materiales de prensa y elaboro un informe semanal sobre la agenda política provincial.</p>
+      <p>Antes fui asesor técnico en comunicación en la Legislatura de Córdoba y participé en la campaña legislativa de 2025, donde analicé cómo cambiaba la atención del público en redes.</p>
+      <a class="text-link repertoire" href="{{ enlace('comunicacion-publica') }}">Mi recorrido en comunicación pública {{ flecha('right') }}</a>
+    </div>
+  </article>
+  <article class="stage">
+    <div><p class="label">Trabajo editorial · Desde 2022</p><h3>Cuchá</h3></div>
+    <div class="prose">
+      <p>Cofundé Cuchá, un medio digital de Córdoba. Participo en la definición de la agenda, escribo, edito y trabajo con el equipo audiovisual. También preparo informes de audiencia que usamos para decidir qué temas retomar y qué formatos probar.</p>
+      <a class="text-link repertoire" href="{{ enlace('cucha') }}">Notas, videos y audiencias {{ flecha('right') }}</a>
+    </div>
+  </article>
+  <article class="stage">
+    <div><p class="label">Docencia e investigación</p><h3>La universidad y la escuela</h3></div>
+    <div class="prose">
+      <p>Desde 2017 doy clases en la Facultad de Ciencias de la Comunicación de la UNC, donde enseño Teorías Sociológicas I y II. También soy docente de secundaria. De las conversaciones en el aula nació mi interés por estudiar qué entienden los adolescentes por política y a quiénes les creen.</p>
+      <p>Acompaño y evalúo trabajos finales de grado. Desde 2022 también asesoro a quienes escriben textos académicos en el diseño de la investigación, el análisis y la escritura.</p>
+      <a class="text-link repertoire" href="{{ enlace('articulos') }}">Investigación y publicaciones {{ flecha('right') }}</a>
+    </div>
+  </article>
+</section>
+<section class="block split" id="formacion">
+  <div><p class="label">Universidad Nacional de Córdoba</p><h2>Qué estudié</h2></div>
+  <div class="prose">
+    <p>Me recibí de licenciado en Comunicación Social en 2013, con orientación audiovisual. En mi tesina estudié cómo el cine de Pablo Trapero representa las diferencias de clase.</p>
+    <p>Después cursé seminarios de posgrado en Antropología Social. Actualmente curso el Doctorado en Estudios Sociales de América Latina en el Centro de Estudios Avanzados de la UNC.</p>
+  </div>
+</section>
+<section class="block split education" id="datos">
+  <div>
+    <p class="label">Formación complementaria · 2025</p>
+    <h2>Análisis de datos</h2>
+    <p class="aside">Cursé Análisis de Datos en Mundos E y completé cursos de Excel, Python, Tableau y Power BI en Coderhouse. En los proyectos de formación trabajé con bases de datos, tableros y visualizaciones.</p>
+    <h3>Certificados de Coderhouse</h3>
+    {{ certificados() }}
+  </div>
+  <div>
+    <p class="label">Proyectos de formación</p>
+    {{ listado([('Síntesis Estratégica', 'Python y Django · Portal de informes', 'sintesis')] + sitio.FORMACION) }}
   </div>
 </section>
 <section class="feature yellow">
-  <h2>¿Qué hace que un tema se vuelva importante para un público?</h2>
+  <h2>Lo que quiero seguir investigando</h2>
   <div>
-    <p>Me interesa trabajar con equipos que quieran entender cómo cambian las prioridades de las personas y usar ese conocimiento para planificar. Me atraen especialmente los proyectos de educación, cultura y asuntos públicos en América Latina.</p>
-    <a class="text-link" href="{{ enlace('trabajos') }}">Ver informes {{ flecha('right') }}</a>
+    <p>Me interesa entender cómo un problema que empieza en una escuela, un barrio o un lugar de trabajo llega a convertirse en un tema de debate público. Esa pregunta atraviesa lo que hago en el aula, en un medio y en un equipo de comunicación.</p>
+    <a class="text-link" href="{{ enlace('contacto') }}">Hablemos {{ flecha('right') }}</a>
   </div>
 </section>
 {% endblock %}

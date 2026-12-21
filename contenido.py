@@ -3,11 +3,17 @@
 CORREO = "santibonacci@gmail.com"
 LINKEDIN = "https://www.linkedin.com/in/santiagobonacci/"
 GITHUB = "https://github.com/sbonacci33"
+SINTESIS = "https://sintesisestrategica.onrender.com/"
 CV = "docs/Santiago_Bonacci_CV.pdf"
 BALANCE = "trabajos/analisis/balance-tiktok-instagram"
 
 CUCHA_WEB = "https://cucha.com.ar/"
 CUCHA_IG = "https://www.instagram.com/cucha.cba/"
+# Cifra redondeada informada por el cofundador, independiente de las series de reels.
+CUCHA_SEGUIDORES = "40 mil"
+CUCHA_CORTE = "Diciembre de 2026"
+AGENDA = "docs/Agenda_politica_Cordoba.pdf"
+COMENTARIOS = "docs/Comentarios_y_demandas.pdf"
 MENSUAL = "docs/Informe_mensual.pdf"
 PDF_BALANCE = "docs/Balance anual TikTok Instagram.pdf"
 TRIMESTRAL = "docs/INFORME MÉTRICAS T2 CUCHÁ.pdf"
@@ -19,7 +25,7 @@ MENU = {
     "comunicacion-publica": "Comunicación pública",
     "trabajos": "Informes",
     "articulos": "Investigación",
-    "sobre_mi": "Perfil",
+    "sobre_mi": "Sobre mí",
     "contacto": "Contacto",
 }
 
@@ -27,7 +33,7 @@ MENU = {
 # Título, descripción, entrada de navegación activa.
 PAGINAS = {
     "inicio": (
-        "Comunicación y estrategia",
+        "Comunicación social y análisis de audiencias",
         "Santiago Bonacci, comunicador social, cofundador de Cuchá y docente de la UNC. Comunicación pública, análisis de medios e investigación en Córdoba.",
         "inicio",
     ),
@@ -43,7 +49,7 @@ PAGINAS = {
     ),
     "trabajos": (
         "Análisis de medios e informes",
-        "Informes mensuales de comunicación, análisis de audiencias, balance de campaña y herramientas de monitoreo de prensa.",
+        "Agenda política de Córdoba, análisis de comentarios e informes mensuales de redes y medios. Incluye dos herramientas para trabajar con datos.",
         "trabajos",
     ),
     "menciones": (
@@ -77,8 +83,8 @@ PAGINAS = {
         "cucha",
     ),
     "sobre_mi": (
-        "Perfil",
-        "Comunicador social, cofundador de Cuchá y docente de Teorías Sociológicas en la Universidad Nacional de Córdoba.",
+        "Sobre mí",
+        "Mi recorrido en comunicación pública, Cuchá y la Universidad Nacional de Córdoba. Formación en análisis de datos, proyectos y currículum.",
         "sobre_mi",
     ),
     "contacto": ("Contacto", "Contacto profesional y académico de Santiago Bonacci en Córdoba, Argentina.", "contacto"),
@@ -90,7 +96,7 @@ DESTACADOS = {
         "nombre": "Cuchá",
         "area": "Proyecto editorial",
         "imagen": "cucha",
-        "resumen": "Cofundé este medio digital de Córdoba. Participo en la definición de la agenda, escribo notas y trabajo en producciones audiovisuales.",
+        "resumen": f"Cofundé este medio de Córdoba. Escribo, edito y analizo cómo crece su comunidad, que ya reúne a {CUCHA_SEGUIDORES} seguidores en Instagram.",
         "accion": "Notas, videos y audiencias",
     },
     "comunicacion-publica": {
@@ -104,22 +110,70 @@ DESTACADOS = {
         "nombre": "Análisis de medios",
         "area": "Monitoreo y audiencias",
         "imagen": "menciones",
-        "resumen": "Analizo la cobertura de prensa y las conversaciones en redes. Preparo informes mensuales para orientar las decisiones de comunicación.",
-        "accion": "Informes y buscador de menciones",
+        "resumen": "Sigo la agenda política de Córdoba. Cruzo la cobertura de prensa con los comentarios en redes y los reclamos que aparecen en los barrios.",
+        "accion": "Ver informes y herramientas",
     },
 }
 
 INFORMES_CUCHA = [
-    ("Instagram de Cuchá", "Abril a junio de 2025 · Informe trimestral en PDF", TRIMESTRAL),
-    ("Evolución de la audiencia", "Cuchá · Informe de dos años en PDF", HISTORICO),
+    ("Instagram de Cuchá · 2025", "Informe trimestral · Abril a junio de 2025 · PDF", TRIMESTRAL),
+    ("Evolución de la audiencia · 2023 a 2025", "Cuchá · Junio de 2023 a julio de 2025 · PDF", HISTORICO),
+]
+
+# Cada ficha reúne la muestra, su período y la pregunta que guía el análisis.
+INFORMES = {
+    "agenda": {
+        "titulo": "Agenda política de Córdoba",
+        "tipo": "Informe semanal",
+        "periodo": "6 al 18 de diciembre de 2026",
+        "resumen": "Cómo cambió la agenda política de Córdoba en 1.186 notas de 144 medios.",
+        "texto": "Cada semana preparo un informe sobre la agenda política de Córdoba para el equipo de comunicación con el que trabajo. Ordeno las noticias por tema, identifico a sus protagonistas y reconstruyo cómo cambió la cobertura día a día.",
+        "hallazgo": "Analicé 1.186 notas de 144 medios. Las elecciones de 2027 ya ocupaban casi tanto espacio en la cobertura como el gobierno provincial y la Legislatura juntos. Conté 375 notas sobre la campaña y 417 sobre la actividad de ambas instituciones.",
+        "nota": "El relevamiento cerró a las 10 h del 18 de diciembre. Se excluyeron las notas repetidas y las emisiones en vivo de radio y televisión.",
+        "archivo": AGENDA,
+        "paginas": 5,
+        "imagen": "agenda",
+    },
+    "comentarios": {
+        "titulo": "Comentarios, preocupaciones y demandas",
+        "tipo": "Análisis de comentarios",
+        "periodo": "Noviembre y diciembre de 2026",
+        "resumen": "Qué revelan 1.251 comentarios en redes al compararlos con los reclamos de los barrios.",
+        "texto": "Leí 1.251 comentarios en 70 publicaciones. Separé apoyos, críticas y pedidos concretos. Después contrasté esos mensajes con 75 registros de demandas de Córdoba y con las búsquedas en Google.",
+        "hallazgo": "Un solo video concentró 121 de los 227 comentarios en contra. Al separar esa publicación pude distinguir una reacción puntual de las demandas que aparecían en distintos espacios.",
+        "nota": "La muestra describe las conversaciones relevadas. No es una encuesta de opinión pública. Cada fuente tiene su propio período de observación.",
+        "archivo": COMENTARIOS,
+        "paginas": 5,
+        "imagen": "comentarios",
+    },
+    "mensual": {
+        "titulo": "Informe mensual de redes y medios",
+        "tipo": "Seguimiento mensual",
+        "periodo": "Modelo con datos ilustrativos",
+        "resumen": "Cómo se relacionan las noticias, las entrevistas y la respuesta del público en redes.",
+        "texto": "Cada mes comparo lo que publica una institución con lo que cuentan los medios sobre ella. Distingo una mención de una entrevista y reviso qué preguntas quedan abiertas en las redes.",
+        "hallazgo": "El informe reúne una síntesis ejecutiva, la evolución de los temas y una lectura de los comentarios. Al cierre propongo qué conviene explicar, a qué públicos y en qué canales durante el mes siguiente.",
+        "nota": "Este modelo reproduce la estructura de los informes que preparo para equipos de comunicación. Las cifras son ilustrativas.",
+        "archivo": MENSUAL,
+        "paginas": 9,
+        "imagen": "informe",
+    },
+}
+
+HERRAMIENTAS = [
+    ("Buscador de menciones", "Python y Streamlit · Localizar noticias y leer cada mención en contexto", "menciones"),
+    ("Síntesis Estratégica", "Python y Django · Buscar y consultar informes en un mismo archivo", "sintesis"),
+]
+
+CERTIFICADOS = [
+    ("Excel", "Excel"), ("Python", "Python"), ("Tableau", "Tableu"), ("Power BI", "Power BI"),
 ]
 
 FORMACION = [
-    ("Síntesis Estratégica", "Django · Portal de informes, perfiles y comentarios", "sintesis"),
+    ("Tablero de publicaciones", "Excel y Power Query · Audiencias de Cuchá · XLSX", "docs/ProyectoFinal_Bonacci_Santiago.xlsx"),
     ("Consultas y bases relacionales", "SQL · Tablas, cruces y vistas", "https://drive.google.com/drive/folders/1tCSmsCo0TYI1BB0lcCeOBF3QC8jn2wBp?usp=drive_link"),
     ("Reporte de ventas", "Power BI · Modelo de datos y segmentación", "https://drive.google.com/file/d/1qG3JHPBuQopXvYI9t9dJHLuUqY795Cds/view"),
     ("Rendimiento de contenidos", "Tableau · Ejercicio con datos simulados", "https://public.tableau.com/app/profile/santiago.bonacci/viz/EntregaFinalSantiagoBonacci/Inicio"),
-    ("Tablero de publicaciones", "Excel y Power Query · XLSX", "docs/ProyectoFinal_Bonacci_Santiago.xlsx"),
 ]
 
 # Cada ficha separa el enfoque del trabajo y los datos de publicación.
@@ -305,7 +359,7 @@ OTROS_VIDEOS_CUCHA = [
 ]
 
 EXPERIENCIA = [
-    ("2026 – presente", "Gobierno de la Provincia de Córdoba", "Comunicación · Ministerio de Vinculación y Gestión Institucional", "Planificación con las áreas de gobierno, seguimiento de la agenda de medios, informes de cobertura y materiales de prensa."),
+    ("2026 – presente", "Gobierno de la Provincia de Córdoba", "Comunicación · Ministerio de Vinculación y Gestión Institucional", "Planificación de coberturas y materiales de prensa. Informes semanales de agenda política y análisis de comentarios y demandas."),
     ("2025", "Campaña legislativa", "Comunicación política", "Análisis de audiencias y balance de la actividad de campaña en Instagram y TikTok."),
     ("Inicio · 2024", "Legislatura de la Provincia de Córdoba", "Asesor técnico en comunicación", "Asesoramiento en comunicación política, planificación digital y análisis del rendimiento de publicaciones."),
     ("2022 – presente", "Cuchá", "Cofundador y editor", "Agenda y edición de un medio digital de Córdoba. Entrevistas, producción audiovisual e informes de audiencias."),

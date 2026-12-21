@@ -74,11 +74,32 @@
 <a class="{{ clase }}" href="{{ enlace(archivo) }}" download>{{ texto }} {{ descarga() }}</a>
 {%- endmacro %}
 
-{% macro muestra() -%}
-<a class="report-art" href="{{ enlace(sitio.MENSUAL) }}" target="_blank" rel="noopener" aria-label="Abrir la muestra del informe mensual en PDF">
-  <img src="{{ enlace('editorial/informe-2.webp') }}" width="707" height="1000" alt="">
-  <img src="{{ enlace('editorial/informe-1.webp') }}" width="707" height="1000" alt="">
+{% macro muestra(ficha) -%}
+<a class="report-art paper-{{ ficha.imagen }}" href="{{ enlace(ficha.archivo) }}" target="_blank" rel="noopener" aria-label="Abrir PDF de {{ ficha.titulo }}">
+  {% for numero in [2, 1] %}
+  <img src="{{ enlace('editorial/' + ficha.imagen + '-' + numero|string + '.webp') }}" width="707" height="1000" alt="" loading="lazy">
+  {% endfor %}
 </a>
+{%- endmacro %}
+
+{% macro certificados() -%}
+<div class="video-links">
+  {% for nombre, archivo in sitio.CERTIFICADOS %}
+  <a class="text-link" href="{{ enlace('assets/Certificado ' + archivo + '.png') }}" target="_blank" rel="noopener" aria-label="Ver certificado de {{ nombre }}">{{ nombre }} {{ flecha() }}</a>
+  {% endfor %}
+</div>
+{%- endmacro %}
+
+{% macro herramientas() -%}
+<section class="block split workbench" id="herramientas">
+  <div>
+    <p class="label">Proyectos propios</p>
+    <h2>Análisis de datos</h2>
+    <p class="aside">Me formé en análisis de datos en Mundos E y Coderhouse. Usé Python para desarrollar dos herramientas que ayudan a seguir la cobertura de un tema y consultar informes anteriores.</p>
+    <a class="text-link repertoire" href="{{ enlace('sobre_mi#datos') }}">Formación y certificados {{ flecha('right') }}</a>
+  </div>
+  {{ listado(sitio.HERRAMIENTAS) }}
+</section>
 {%- endmacro %}
 
 {% macro notas() -%}

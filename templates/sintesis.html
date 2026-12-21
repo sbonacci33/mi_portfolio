@@ -3,13 +3,61 @@
 {% block content %}
 <header class="title">
   <div><p class="label">Proyecto de formación · Python y Django</p><h1>Síntesis<br>Estratégica<span class="period">.</span></h1></div>
-  <p>Como trabajo final del curso de Python en Coderhouse desarrollé un portal para reunir informes y la conversación de un equipo sobre cada documento.</p>
+  <div>
+    <p>Diseñé un observatorio de contenidos digitales para que un equipo pueda publicar informes, encontrar lo que ya investigó sobre un tema y compartir comentarios sobre cada documento.</p>
+    <div class="actions">
+      <a class="btn" href="{{ sitio.SINTESIS }}" target="_blank" rel="noopener noreferrer">Visitar el sitio {{ flecha() }}</a>
+      <a class="text-link" href="#archivo">Probar el buscador {{ flecha('down') }}</a>
+    </div>
+    <small class="caption">El sitio original puede tardar en cargar. Abajo podés explorar el archivo de muestra.</small>
+  </div>
 </header>
+<section id="archivo" class="catalogue">
+  <div class="catalogue-head">
+    <div>
+      <p class="label">Demostración interactiva</p>
+      <h2>Archivo de informes</h2>
+    </div>
+    <img width="200" src="{{ enlace('assets/sinest.png') }}" alt="Síntesis Estratégica, Observatorio de contenidos digitales">
+  </div>
+  <p>Esta versión del buscador reúne una selección de mi trabajo en comunicación pública y en Cuchá.</p>
+  <div class="query" hidden>
+    <label for="consulta">Buscar por título, tema o resumen</label>
+    <div>
+      <input id="consulta" type="search" placeholder="Córdoba, Cuchá…" autocomplete="off">
+      <button type="button" data-limpiar>Limpiar</button>
+    </div>
+    <p role="status" aria-live="polite" aria-atomic="true"></p>
+  </div>
+  <ul class="shelf">
+    {% for ficha in sitio.INFORMES.values() %}
+    <li>
+      <a href="{{ enlace(ficha.archivo) }}" target="_blank" rel="noopener">
+        <span class="label">{{ ficha.tipo }}</span>
+        <span class="note-title">{{ ficha.titulo }}<small>{{ ficha.resumen }} {{ ficha.periodo }}.</small></span>
+        <span class="more">Ver PDF {{ flecha() }}</span>
+      </a>
+    </li>
+    {% endfor %}
+    {% for tema, nombre, resumen, archivo in [
+        ('Cuchá', 'Audiencias de Cuchá en Instagram', 'Análisis de 94 publicaciones, formatos y horarios entre abril y junio de 2025.', sitio.TRIMESTRAL),
+        ('Comunicación pública', 'Balance de campaña', 'Cómo evolucionaron las visualizaciones y los seguidores en TikTok e Instagram durante la campaña legislativa de 2025.', sitio.PDF_BALANCE)] %}
+    <li>
+      <a href="{{ enlace(archivo) }}" target="_blank" rel="noopener">
+        <span class="label">{{ tema }}</span>
+        <span class="note-title">{{ nombre }}<small>{{ resumen }}</small></span>
+        <span class="more">Ver PDF {{ flecha() }}</span>
+      </a>
+    </li>
+    {% endfor %}
+  </ul>
+</section>
 <section class="block split">
-  <div><h2>Un archivo de informes</h2><img class="tool-logo" width="245" alt="Síntesis Estratégica" src="{{ enlace('assets/sinest.png') }}"></div>
+  <div><p class="label">Coderhouse · Proyecto final de Python</p><h2>Cómo lo desarrollé</h2></div>
   <div class="prose">
-    <p>Organicé el sitio en módulos de perfiles, informes y comentarios. La aplicación permite registrar usuarios, editar perfiles y administrar documentos en PDF. Las operaciones de administración requieren permisos específicos.</p>
-    {{ listado([('Código y presentación', 'Proyecto final · Django', sitio.GITHUB + '/sintesis_estrategica'), ('Primera versión', 'Carga y búsqueda de datos', sitio.GITHUB + '/TuPrimeraPagina-Bonacci'), ('Certificado de Python', 'Coderhouse', 'assets/Certificado Python.png')]) }}
+    <p>En el proyecto original armé una base de datos en Django con títulos, resúmenes, categorías y autores. Así, quien busca un informe puede encontrarlo aunque haya olvidado el nombre del archivo.</p>
+    <p>También incorporé perfiles de usuario, permisos de edición y comentarios en cada informe. La demostración de esta página permite buscar y abrir los PDF sin crear una cuenta.</p>
+    {{ listado([('Código del portal', 'Python y Django · GitHub', sitio.GITHUB + '/sintesis_estrategica'), ('Primera versión', 'Carga y búsqueda de datos · GitHub', sitio.GITHUB + '/TuPrimeraPagina-Bonacci'), ('Mi formación en datos', 'Cursos, certificados y proyectos', 'sobre_mi#datos')]) }}
   </div>
 </section>
 {{ recorrido('trabajos') }}
