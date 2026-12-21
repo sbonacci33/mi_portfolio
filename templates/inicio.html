@@ -1,5 +1,5 @@
 {% extends 'base.html' %}
-{% from 'componentes/utiles.html' import cv, proyectos, descarga, herramientas with context %}
+{% from 'componentes/utiles.html' import cv, proyectos, descarga, edicion, herramientas with context %}
 {% block content %}
 <section class="hero">
   <div class="hero-copy">
@@ -22,8 +22,8 @@
 </section>
 <section class="block" id="informes">
   <div class="section-head">
-    <h2>Informes</h2>
-    <a class="text-link" href="{{ enlace('trabajos') }}">Explorar informes {{ flecha('right') }}</a>
+    <h2>Muestras de informes</h2>
+    <a class="text-link" href="{{ enlace('trabajos') }}">Cómo los preparo {{ flecha('right') }}</a>
   </div>
   <div class="report-index">
     {% for destino, ficha in sitio.INFORMES.items() %}
@@ -32,8 +32,8 @@
         <span class="mini-print paper-{{ ficha.imagen }}"><img src="{{ enlace('editorial/' + ficha.imagen + '-1.webp') }}" width="707" height="1000" alt="" loading="lazy"></span>
         <span><span class="label">{{ ficha.tipo }}</span><span class="entry-name">{{ ficha.titulo }} {{ flecha('right') }}</span></span>
       </a>
-      <p>{{ ficha.resumen }}<small>{{ ficha.periodo }}</small></p>
-      <a class="text-link" href="{{ enlace(ficha.archivo) }}" download aria-label="Descargar PDF de {{ ficha.titulo }}">PDF {{ descarga() }}</a>
+      <p>{{ ficha.resumen }}<small>{{ edicion(ficha) }}</small></p>
+      <a class="text-link" href="{{ enlace(ficha.archivo) }}" download aria-label="Descargar PDF · {{ ficha.titulo }} · {{ edicion(ficha) }}">PDF {{ descarga() }}</a>
     </article>
     {% endfor %}
   </div>
@@ -45,7 +45,7 @@
     <h2>¿Dónde empieza la política para los adolescentes?</h2>
   </div>
   <div>
-    <p>Doy clases en la Facultad de Ciencias de la Comunicación. En mi investigación me interesa cómo se forman las opiniones de los jóvenes entre la escuela, la familia y las plataformas digitales.</p>
+    <p>Soy docente de la Facultad de Ciencias de la Comunicación de la UNC. En mi tesis doctoral estudio cómo los adolescentes de Córdoba cuentan sus experiencias políticas y a quiénes les creen.</p>
     <a class="text-link" href="{{ enlace('articulos') }}">Investigación y publicaciones {{ flecha('right') }}</a>
   </div>
 </section>

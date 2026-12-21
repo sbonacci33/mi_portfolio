@@ -478,3 +478,26 @@ footer a:hover{color:var(--yellow)}
   .shelf .label{padding-top:0}
   .shelf .note-title{font-size:22px}
 }
+
+/* Muestras de informes */
+.sample-note{border-left:4px solid var(--yellow);margin-top:22px;padding-left:16px;font-size:clamp(16px,1.2vw,19px);color:var(--gray);line-height:1.45}
+.sample-note strong{display:block;color:var(--ink);margin-bottom:5px}
+.sample-note a{margin-top:6px;color:var(--blue)}
+.excerpt{border-left:4px solid var(--tinta);padding-left:clamp(14px,1.35vw,22px);margin-top:24px}
+.excerpt h3{font-size:clamp(19px,1.53vw,24px);line-height:1.22;letter-spacing:-.035em;text-wrap:pretty}
+.report-feature .excerpt p:not(.label){margin-top:8px}
+.page-cucha .title p+p{margin-top:.85em}
+
+/* Formación y equipos */
+.research-feature p.degree{font-size:clamp(16px,1.26vw,20px);margin-top:24px;max-width:36ch;line-height:1.45}
+.research-list li{display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:baseline}
+.research-list li+li{margin-top:18px;padding-top:18px;border-top:1px solid var(--rule)}
+.research-list li .label{margin:0;white-space:nowrap;color:var(--blue);letter-spacing:0}
+.research-list p{font-size:clamp(17px,1.3vw,21px);line-height:1.45;letter-spacing:-.01em}
+@media(max-width:970px){
+  .research-list li{grid-template-columns:1fr;gap:6px}
+}
+@media(max-width:760px){
+  .research-feature p.degree{margin-top:16px}
+  .excerpt{margin-top:20px}
+}

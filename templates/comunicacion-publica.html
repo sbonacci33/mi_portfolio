@@ -1,5 +1,5 @@
 {% extends 'base.html' %}
-{% from 'componentes/utiles.html' import banner, videos, listado, recorrido with context %}
+{% from 'componentes/utiles.html' import banner, videos, listado, edicion, recorrido with context %}
 {% block content %}
 <header class="title">
   <div><p class="label">Gobierno y campañas · Córdoba</p><h1>Comunicación<br>pública<span class="period">.</span></h1></div>
@@ -25,7 +25,7 @@
     <div class="prose">
       <p>Participé en el equipo de comunicación de la campaña. Para evaluar cómo cambió la atención del público, comparé la actividad de esos dos meses con el resto del año en TikTok e Instagram.</p>
       <p>En TikTok, la campaña concentró el 83 % de las visualizaciones anuales. Ese dato permitió distinguir el ritmo habitual de la cuenta del que tuvo durante la elección.</p>
-      <a class="text-link repertoire" href="{{ enlace(sitio.BALANCE) }}">Ver balance de campaña {{ flecha('right') }}</a>
+      <a class="text-link repertoire" href="{{ enlace(sitio.BALANCE) }}">Ver muestra del balance de campaña {{ flecha('right') }}</a>
     </div>
   </article>
   <article class="stage">
@@ -40,7 +40,11 @@
   <div><p class="label">Prensa y audiencias</p><h2>Informes y monitoreo</h2>
     <p class="aside">Una nota que menciona a una institución y una entrevista en profundidad pueden sumar una aparición cada una. En mis informes analizo qué espacio tuvo cada voz y con qué temas se la asoció.</p>
   </div>
-  {{ listado([('Agenda política de Córdoba', 'Informe semanal · Muestra de diciembre de 2026', 'trabajos#agenda'), ('Comentarios, preocupaciones y demandas', 'Análisis de 1.251 comentarios en 70 publicaciones', 'trabajos#comentarios'), ('Informe mensual de comunicación', 'Seguimiento de medios, redes y agenda pública', 'trabajos#mensual'), ('Buscador de menciones', 'Herramienta para explorar la cobertura de prensa', 'menciones'), ('Balance de campaña', 'TikTok e Instagram · PDF', sitio.PDF_BALANCE)]) }}
+  {% set seleccion = [] %}
+  {% for clave, ficha in sitio.INFORMES.items() %}
+    {% set _ = seleccion.append((ficha.titulo, edicion(ficha), 'trabajos#' + clave)) %}
+  {% endfor %}
+  {{ listado(seleccion + [('Buscador de menciones', 'Herramienta para explorar la cobertura de prensa', 'menciones'), ('Balance de campaña', 'Muestra · TikTok e Instagram · 2025 · PDF', sitio.PDF_BALANCE)]) }}
 </section>
 <section class="block small-archive" id="videos">
   <div class="section-head"><h2>Colaboraciones audiovisuales</h2><p>Una selección de piezas en las que participé junto al equipo del Ministerio.</p></div>

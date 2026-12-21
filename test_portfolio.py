@@ -2,6 +2,7 @@
 
 from html.parser import HTMLParser
 import unittest
+from unittest.mock import patch
 from urllib.parse import unquote, urlsplit
 
 from app import app
@@ -153,6 +154,50 @@ class Portfolio(unittest.TestCase):
         for destino in ("agenda", "comentarios", "mensual"):
             self.assertIn("/trabajos#" + destino,
                           Documento(self.client.get("/comunicacion-publica").text).enlaces)
+
+    def test_muestras_fechadas_y_modelo(self):
+        html = self.client.get("/trabajos").text
+        self.assertIn("solo extractos", html)
+        for slug, ficha in INFORMES.items():
+            with self.subTest(slug=slug):
+                seccion = html.split(f'id="{slug}"', 1)[1].split("</section>", 1)[0]
+                if slug == "mensual":
+                    rotulo = "Modelo con datos ilustrativos"
+                    self.assertNotIn("Muestra del", seccion)
+                    self.assertIn("Período de ejemplo", seccion)
+                else:
+                    rotulo = "Muestra del 20 de diciembre de 2026"
+                    self.assertIn("Período analizado", seccion)
+                orden = [ficha["texto"], rotulo, ficha["ejemplo"], ficha["periodo"]]
+                posiciones = [seccion.index(texto) for texto in orden]
+                self.assertEqual(posiciones, sorted(posiciones))
+                for ruta in ("/", "/sintesis", "/comunicacion-publica"):
+                    self.assertIn(rotulo, self.client.get(ruta).text)
+
+    def test_aviso_y_enlace_del_sitio_de_analisis(self):
+        aviso = "Estoy preparando un sitio"
+        with patch("contenido.SITIO_ANALISIS", None):
+            html = self.client.get("/trabajos").text
+            self.assertIn(aviso, html)
+            self.assertNotIn("Ver los informes completos", html)
+        url = "https://example.org/informes"
+        with patch("contenido.SITIO_ANALISIS", url):
+            html = self.client.get("/trabajos").text
+            self.assertNotIn(aviso, html)
+            self.assertIn(url, Documento(html).enlaces)
+            self.assertIn("Ver los informes completos", html)
+
+    def test_recorrido_academico_y_trabajo_editorial(self):
+        doc = Documento(self.client.get("/articulos").text)
+        ids = ["en-curso", "docencia", "equipos", "publicaciones"]
+        self.assertEqual([i for i in doc.identificadores if i in ids], ids)
+        self.assertEqual([u[1:] for u in doc.enlaces if u[1:] in ids], ids)
+        for tema in ("Doctorado en Estudios Sociales", "Teorías Sociológicas",
+                     "Tramas narrativas", "Proyectos anteriores", "Producciones académicas"):
+            self.assertIn(tema, " ".join(doc.texto))
+        intro = self.client.get("/cucha").text.split('<header class="title">')[1].split("</header>")[0]
+        for tarea in ("cofundé", "Escribo y edito", "entrevistas", "produzco"):
+            self.assertIn(tarea, intro)
 
     def test_formacion_y_portal(self):
         for ruta in ("/", "/trabajos", "/sobre_mi"):

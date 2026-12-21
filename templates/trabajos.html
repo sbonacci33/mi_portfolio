@@ -1,10 +1,21 @@
 {% extends 'base.html' %}
-{% from 'componentes/utiles.html' import listado, descarga, muestra, herramientas, recorrido with context %}
+{% from 'componentes/utiles.html' import listado, descarga, muestra, edicion, herramientas, recorrido with context %}
 {% block content %}
 <header class="title">
-  <div><p class="label">Informes y herramientas</p><h1>Análisis<br>de medios<span class="period">.</span></h1></div>
   <div>
-    <p>¿Qué temas ganan espacio en la prensa y cuáles preocupan a quienes comentan una noticia? Preparo informes para que los equipos de comunicación puedan decidir qué investigar, qué explicar y cuándo intervenir.</p>
+    <p class="label">Informes y herramientas</p>
+    <h1>Análisis<br>de medios<span class="period">.</span></h1>
+  </div>
+  <div>
+    <p>Preparo informes para que los equipos de comunicación puedan decidir qué temas seguir, qué explicar y cuándo intervenir.</p>
+    <div class="sample-note">
+      <strong>Acá comparto solo extractos y un modelo ilustrativo.</strong>
+      {% if sitio.SITIO_ANALISIS %}
+      <a class="text-link" href="{{ sitio.SITIO_ANALISIS }}" target="_blank" rel="noopener">Ver los informes completos {{ flecha() }}</a>
+      {% else %}
+      Estoy preparando un sitio de análisis político y opinión pública donde publicaré los informes completos.
+      {% endif %}
+    </div>
     <nav class="local-nav" aria-label="Trabajos de análisis">
       <a href="#agenda">Agenda política {{ flecha('down') }}</a>
       <a href="#comentarios">Comentarios {{ flecha('down') }}</a>
@@ -24,11 +35,14 @@
     <p class="label">{{ ficha.tipo }}</p>
     <h2>{{ ficha.titulo }}</h2>
     <p>{{ ficha.texto }}</p>
-    <p>{{ ficha.hallazgo }}</p>
-    <p class="source-line">{{ ficha.periodo }} · {{ ficha.paginas }} páginas</p>
+    <div class="excerpt paper-{{ ficha.imagen }}">
+      <h3>{{ edicion(ficha) }}</h3>
+      <p>{{ ficha.ejemplo }}</p>
+      <p class="source-line">{{ 'Período analizado' if ficha.edicion else 'Período de ejemplo' }} · {{ ficha.periodo }} · {{ ficha.paginas }} páginas</p>
+    </div>
     <div class="actions">
-      <a class="btn" href="{{ enlace(ficha.archivo) }}" target="_blank" rel="noopener" aria-label="Ver {{ 'modelo' if destino == 'mensual' else 'informe' }} en PDF · {{ ficha.titulo }}">Ver {{ 'modelo' if destino == 'mensual' else 'informe' }} {{ flecha() }}</a>
-      <a class="text-link" href="{{ enlace(ficha.archivo) }}" download aria-label="Descargar PDF de {{ ficha.titulo }}">Descargar PDF {{ descarga() }}</a>
+      <a class="btn" href="{{ enlace(ficha.archivo) }}" target="_blank" rel="noopener" aria-label="Ver {{ 'muestra' if ficha.edicion else 'modelo' }} en PDF · {{ ficha.titulo }}">Ver {{ 'muestra' if ficha.edicion else 'modelo' }} {{ flecha() }}</a>
+      <a class="text-link" href="{{ enlace(ficha.archivo) }}" download aria-label="Descargar PDF · {{ ficha.titulo }} · {{ edicion(ficha) }}">Descargar PDF {{ descarga() }}</a>
     </div>
   </div>
 </section>
@@ -40,9 +54,9 @@
 <div id="buscador">{{ herramientas() }}</div>
 <section id="informes" class="block split">
   <div><p class="label">Archivo</p><h2>Informes de audiencias</h2>
-    <p class="aside">Un balance de campaña y dos muestras de los informes periódicos que preparo para Cuchá.</p>
+    <p class="aside">Una selección del balance de campaña y dos muestras de los informes periódicos que preparo para Cuchá.</p>
   </div>
-  {{ listado([("Balance de campaña", "TikTok e Instagram · Noviembre de 2024 a octubre de 2025", sitio.BALANCE)] + sitio.INFORMES_CUCHA) }}
+  {{ listado([("Balance de campaña", "Muestra · TikTok e Instagram · Noviembre de 2024 a octubre de 2025", sitio.BALANCE)] + sitio.INFORMES_CUCHA) }}
 </section>
 {{ recorrido('articulos') }}
 {% endblock %}

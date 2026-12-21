@@ -74,8 +74,12 @@
 <a class="{{ clase }}" href="{{ enlace(archivo) }}" download>{{ texto }} {{ descarga() }}</a>
 {%- endmacro %}
 
+{% macro edicion(ficha) -%}
+{{ 'Muestra del ' + ficha.edicion if ficha.edicion else 'Modelo con datos ilustrativos' }}
+{%- endmacro %}
+
 {% macro muestra(ficha) -%}
-<a class="report-art paper-{{ ficha.imagen }}" href="{{ enlace(ficha.archivo) }}" target="_blank" rel="noopener" aria-label="Abrir PDF de {{ ficha.titulo }}">
+<a class="report-art paper-{{ ficha.imagen }}" href="{{ enlace(ficha.archivo) }}" target="_blank" rel="noopener" aria-label="Abrir {{ 'muestra' if ficha.edicion else 'modelo' }} en PDF · {{ ficha.titulo }}">
   {% for numero in [2, 1] %}
   <img src="{{ enlace('editorial/' + ficha.imagen + '-' + numero|string + '.webp') }}" width="707" height="1000" alt="" loading="lazy">
   {% endfor %}

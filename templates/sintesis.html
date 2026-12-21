@@ -1,5 +1,5 @@
 {% extends 'base.html' %}
-{% from 'componentes/utiles.html' import listado, recorrido with context %}
+{% from 'componentes/utiles.html' import listado, edicion, recorrido with context %}
 {% block content %}
 <header class="title">
   <div><p class="label">Proyecto de formación · Python y Django</p><h1>Síntesis<br>Estratégica<span class="period">.</span></h1></div>
@@ -20,7 +20,7 @@
     </div>
     <img width="200" src="{{ enlace('assets/sinest.png') }}" alt="Síntesis Estratégica, Observatorio de contenidos digitales">
   </div>
-  <p>Esta versión del buscador reúne una selección de mi trabajo en comunicación pública y en Cuchá.</p>
+  <p>En esta versión del buscador podés explorar muestras de mis informes de comunicación pública y de Cuchá, junto con un modelo de reporte mensual.</p>
   <div class="query" hidden>
     <label for="consulta">Buscar por título, tema o resumen</label>
     <div>
@@ -34,14 +34,14 @@
     <li>
       <a href="{{ enlace(ficha.archivo) }}" target="_blank" rel="noopener">
         <span class="label">{{ ficha.tipo }}</span>
-        <span class="note-title">{{ ficha.titulo }}<small>{{ ficha.resumen }} {{ ficha.periodo }}.</small></span>
+        <span class="note-title">{{ ficha.titulo }}<small>{{ edicion(ficha) }}. {{ ficha.resumen }}</small></span>
         <span class="more">Ver PDF {{ flecha() }}</span>
       </a>
     </li>
     {% endfor %}
     {% for tema, nombre, resumen, archivo in [
-        ('Cuchá', 'Audiencias de Cuchá en Instagram', 'Análisis de 94 publicaciones, formatos y horarios entre abril y junio de 2025.', sitio.TRIMESTRAL),
-        ('Comunicación pública', 'Balance de campaña', 'Cómo evolucionaron las visualizaciones y los seguidores en TikTok e Instagram durante la campaña legislativa de 2025.', sitio.PDF_BALANCE)] %}
+        ('Cuchá', 'Audiencias de Cuchá en Instagram', 'Muestra del segundo trimestre de 2025. Análisis de 94 publicaciones, sus formatos y horarios.', sitio.TRIMESTRAL),
+        ('Comunicación pública', 'Balance de campaña', 'Muestra del balance de la campaña legislativa de 2025. Evolución de las visualizaciones y los seguidores en TikTok e Instagram.', sitio.PDF_BALANCE)] %}
     <li>
       <a href="{{ enlace(archivo) }}" target="_blank" rel="noopener">
         <span class="label">{{ tema }}</span>

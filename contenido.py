@@ -4,6 +4,8 @@ CORREO = "santibonacci@gmail.com"
 LINKEDIN = "https://www.linkedin.com/in/santiagobonacci/"
 GITHUB = "https://github.com/sbonacci33"
 SINTESIS = "https://sintesisestrategica.onrender.com/"
+# URL del sitio de análisis político cuando se publique.
+SITIO_ANALISIS = None
 CV = "docs/Santiago_Bonacci_CV.pdf"
 BALANCE = "trabajos/analisis/balance-tiktok-instagram"
 
@@ -49,7 +51,7 @@ PAGINAS = {
     ),
     "trabajos": (
         "Análisis de medios e informes",
-        "Agenda política de Córdoba, análisis de comentarios e informes mensuales de redes y medios. Incluye dos herramientas para trabajar con datos.",
+        "Muestras de informes sobre la agenda política de Córdoba, comentarios en redes y audiencias. Herramientas para el análisis de medios.",
         "trabajos",
     ),
     "menciones": (
@@ -69,7 +71,7 @@ PAGINAS = {
     ),
     "articulos": (
         "Investigación y docencia en comunicación",
-        "Socialización política adolescente, docencia en la Universidad Nacional de Córdoba y trabajos académicos sobre comunicación, medios y cultura.",
+        "Tesis doctoral sobre adolescentes y política en Córdoba, docencia, equipos de investigación de la UNC y producciones académicas.",
         "articulos",
     ),
     "producciones": (
@@ -116,20 +118,21 @@ DESTACADOS = {
 }
 
 INFORMES_CUCHA = [
-    ("Instagram de Cuchá · 2025", "Informe trimestral · Abril a junio de 2025 · PDF", TRIMESTRAL),
-    ("Evolución de la audiencia · 2023 a 2025", "Cuchá · Junio de 2023 a julio de 2025 · PDF", HISTORICO),
+    ("Instagram de Cuchá · 2025", "Muestra · Abril a junio de 2025 · PDF", TRIMESTRAL),
+    ("Evolución de la audiencia · 2023 a 2025", "Muestra · Junio de 2023 a julio de 2025 · PDF", HISTORICO),
 ]
 
-# Cada ficha reúne la muestra, su período y la pregunta que guía el análisis.
+# La fecha de publicación de una muestra y el período que estudia son distintos.
 INFORMES = {
     "agenda": {
         "titulo": "Agenda política de Córdoba",
         "tipo": "Informe semanal",
-        "periodo": "6 al 18 de diciembre de 2026",
-        "resumen": "Cómo cambió la agenda política de Córdoba en 1.186 notas de 144 medios.",
-        "texto": "Cada semana preparo un informe sobre la agenda política de Córdoba para el equipo de comunicación con el que trabajo. Ordeno las noticias por tema, identifico a sus protagonistas y reconstruyo cómo cambió la cobertura día a día.",
-        "hallazgo": "Analicé 1.186 notas de 144 medios. Las elecciones de 2027 ya ocupaban casi tanto espacio en la cobertura como el gobierno provincial y la Legislatura juntos. Conté 375 notas sobre la campaña y 417 sobre la actividad de ambas instituciones.",
-        "nota": "El relevamiento cerró a las 10 h del 18 de diciembre. Se excluyeron las notas repetidas y las emisiones en vivo de radio y televisión.",
+        "edicion": "20 de diciembre de 2026",
+        "periodo": "Del 6 al 18 de diciembre de 2026",
+        "resumen": "Qué lugar ocuparon las elecciones de 2027 en la cobertura de 144 medios.",
+        "texto": "Cada semana preparo un informe sobre la agenda política de Córdoba para el equipo de comunicación con el que trabajo. Identifico qué temas ganan espacio en la prensa, quiénes intervienen y qué decisiones conviene seguir de cerca.",
+        "ejemplo": "En esta edición analicé 1.186 notas de 144 medios. La campaña de 2027 ya ocupaba casi tanto espacio en la prensa como la actividad del gobierno provincial y la Legislatura. Hubo 375 notas sobre las elecciones y 417 sobre la gestión de ambas instituciones.",
+        "nota": "El relevamiento cerró a las 10 h del 18 de diciembre. Excluí las notas repetidas y las emisiones en vivo de radio y televisión.",
         "archivo": AGENDA,
         "paginas": 5,
         "imagen": "agenda",
@@ -137,11 +140,12 @@ INFORMES = {
     "comentarios": {
         "titulo": "Comentarios, preocupaciones y demandas",
         "tipo": "Análisis de comentarios",
-        "periodo": "Noviembre y diciembre de 2026",
-        "resumen": "Qué revelan 1.251 comentarios en redes al compararlos con los reclamos de los barrios.",
-        "texto": "Leí 1.251 comentarios en 70 publicaciones. Separé apoyos, críticas y pedidos concretos. Después contrasté esos mensajes con 75 registros de demandas de Córdoba y con las búsquedas en Google.",
-        "hallazgo": "Un solo video concentró 121 de los 227 comentarios en contra. Al separar esa publicación pude distinguir una reacción puntual de las demandas que aparecían en distintos espacios.",
-        "nota": "La muestra describe las conversaciones relevadas. No es una encuesta de opinión pública. Cada fuente tiene su propio período de observación.",
+        "edicion": "20 de diciembre de 2026",
+        "periodo": "Del 29 de noviembre al 14 de diciembre de 2026",
+        "resumen": "Qué cambia al comparar 1.251 comentarios en redes con los reclamos de los barrios.",
+        "texto": "Otra parte de mi trabajo consiste en identificar qué pide la gente cuando comenta una noticia o un anuncio. Comparo esos pedidos con los reclamos que recogen los medios en los barrios y con las búsquedas en Google.",
+        "ejemplo": "Para este informe analicé 1.251 comentarios en 70 publicaciones. Un solo video concentró 121 de los 227 mensajes en contra. Al separar los pedidos concretos, encontré que el reclamo más frecuente era el arreglo y la pavimentación de las calles.",
+        "nota": "Los períodos varían según la fuente. Estos resultados describen las conversaciones relevadas y no se pueden generalizar a toda la población de Córdoba.",
         "archivo": COMENTARIOS,
         "paginas": 5,
         "imagen": "comentarios",
@@ -149,11 +153,12 @@ INFORMES = {
     "mensual": {
         "titulo": "Informe mensual de redes y medios",
         "tipo": "Seguimiento mensual",
-        "periodo": "Modelo con datos ilustrativos",
-        "resumen": "Cómo se relacionan las noticias, las entrevistas y la respuesta del público en redes.",
-        "texto": "Cada mes comparo lo que publica una institución con lo que cuentan los medios sobre ella. Distingo una mención de una entrevista y reviso qué preguntas quedan abiertas en las redes.",
-        "hallazgo": "El informe reúne una síntesis ejecutiva, la evolución de los temas y una lectura de los comentarios. Al cierre propongo qué conviene explicar, a qué públicos y en qué canales durante el mes siguiente.",
-        "nota": "Este modelo reproduce la estructura de los informes que preparo para equipos de comunicación. Las cifras son ilustrativas.",
+        "edicion": None,
+        "periodo": "Del 21 de octubre al 20 de noviembre",
+        "resumen": "Cómo cambia la respuesta del público entre las cuentas de una institución y las de los medios.",
+        "texto": "Cada mes comparo lo que publica una institución con lo que cuentan los medios sobre ella. Reviso las entrevistas, las noticias y los comentarios para proponer qué temas retomar y qué preguntas responder el mes siguiente.",
+        "ejemplo": "En este ejemplo, el 8 % de los comentarios en las cuentas propias son críticos. En las publicaciones de los medios, la proporción sube al 49 %. Si mirara solo el promedio, pasaría por alto dónde se concentran los cuestionamientos.",
+        "nota": "El modelo conserva la estructura de mis informes mensuales. Las cifras son ilustrativas y se omiten los datos que identificarían al cliente.",
         "archivo": MENSUAL,
         "paginas": 9,
         "imagen": "informe",
@@ -259,7 +264,7 @@ NOTAS = [
     },
 ]
 
-# Cada grupo de videos se vincula con su caso mediante la misma clave de ruta.
+# Cada grupo de videos se vincula con su página mediante la misma clave de ruta.
 # Las cifras son referencias aportadas por Santiago. None indica que no hay cifra informada.
 PRODUCCIONES = {
     "cucha": {
