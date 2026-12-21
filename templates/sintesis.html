@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% from 'componentes/utiles.html' import listado, recorrido with context %}
+{% block content %}
+<header class="title">
+  <div><p class="label">Proyecto de formación · Python y Django</p><h1>Síntesis<br>Estratégica<span class="period">.</span></h1></div>
+  <p>Como trabajo final del curso de Python en Coderhouse desarrollé un portal para reunir informes y la conversación de un equipo sobre cada documento.</p>
+</header>
+<section class="block split">
+  <div><h2>Un archivo de informes</h2><img class="tool-logo" width="245" alt="Síntesis Estratégica" src="{{ enlace('assets/sinest.png') }}"></div>
+  <div class="prose">
+    <p>Organicé el sitio en módulos de perfiles, informes y comentarios. La aplicación permite registrar usuarios, editar perfiles y administrar documentos en PDF. Las operaciones de administración requieren permisos específicos.</p>
+    {{ listado([('Código y presentación', 'Proyecto final · Django', sitio.GITHUB + '/sintesis_estrategica'), ('Primera versión', 'Carga y búsqueda de datos', sitio.GITHUB + '/TuPrimeraPagina-Bonacci'), ('Certificado de Python', 'Coderhouse', 'assets/Certificado Python.png')]) }}
+  </div>
+</section>
+{{ recorrido('trabajos') }}
+{% endblock %}

@@ -1,6 +1,6 @@
 # Santiago Bonacci · Comunicación y estrategia
 
-Portfolio en español de Argentina. Flask y Jinja renderizan las páginas en el servidor. La navegación, los casos y el CV funcionan sin JavaScript. El menú compacto se activa cuando el navegador admite JavaScript.
+Portfolio en español de Argentina. Flask y Jinja renderizan las páginas en el servidor. La navegación, los informes y el CV funcionan sin JavaScript. El menú compacto se activa cuando el navegador admite JavaScript.
 
 ## Desarrollo local
 
@@ -18,13 +18,12 @@ En Windows se puede activar el entorno con `.venv\Scripts\Activate.ps1` desde Po
 
 ## Actualizar el sitio
 
-- En `contenido.py` se editan los trabajos, el contacto y la experiencia. El índice de portada calcula las cantidades y lleva a cada sección. Los trabajos completos se abren desde la portada y desde las páginas por área.
-- En **Estrategia** (`/trabajos`), la tupla `DESTACADOS` determina los casos principales. Cada caso tiene un identificador estable que también define su dirección. Los informes y ejercicios de formación van en secciones separadas.
-- En **Periodismo** (`/escritos`), agregá las notas de Cuchá a `NOTAS` con género, fecha, título, enlace y una explicación del trabajo periodístico.
-- En **Audiovisuales** (`/producciones`), `PRODUCCIONES` agrupa los videos por equipo. Cargá el identificador del reel y, si hay una cifra relevada, escribila en `vistas` sin la palabra "reproducciones". Si falta el dato, usá `None`. La portada muestra todas las piezas. Usá `en_caso: True` para destacar una también en el caso relacionado. Los afiches son motivos geométricos de `templates/componentes/afiche.html`.
-- En **Investigación** (`/articulos`), agregá a `PUBLICACIONES` el tipo, año, título, aporte, crédito, enlace y acción de lectura de cada trabajo académico. Si la referencia es extensa, reservá `titulo_completo` para la página de detalle y usá `titulo` para la portada.
-- Las plantillas de `templates/` contienen la presentación y los textos de las secciones. Las páginas individuales de proyecto comparten `caso.html`.
-- El gráfico de Cuchá usa los promedios de alcance por formato del informe del segundo trimestre de 2025. Al cambiar el período, revisá los valores, la escala, el texto y la fuente.
+- La portada presenta tres trabajos con imagen, el informe mensual y un bloque propio de investigación y docencia. En `contenido.py` se editan la navegación, los tres accesos de `DESTACADOS`, los enlaces y la experiencia.
+- En **Cuchá** (`/cucha`), la lista `NOTAS` contiene las notas y entrevistas. `PRODUCCIONES` reúne las piezas audiovisuales de cada equipo y su cifra de reproducciones cuando está disponible. Las ilustraciones se definen en `templates/componentes/afiche.html`.
+- El bloque de audiencias usa la hoja DATASET de `ProyectoFinal_Bonacci_Santiago.xlsx`. Filtra los reels de octubre a diciembre de 2024 y de enero a marzo de 2025. Los dos grupos suman 298.013 y 715.939 vistas para 11 y 19 piezas. Los seguimientos con dato suman 1.879 y 3.269. Falta una observación en cada período. La variación de cada indicador se redondea al entero más cercano.
+- En **Comunicación pública** (`/comunicacion-publica`) se presentan las experiencias, luego los análisis y por último las colaboraciones audiovisuales del Ministerio. Las rutas `/escritos` y `/producciones` mantienen disponibles los archivos enlazados desde versiones anteriores.
+- En **Informes** (`/trabajos`) se puede abrir o descargar el modelo de nueve páginas de `static/docs/Informe_mensual.pdf`. Al cambiar el PDF, renová las dos imágenes de muestra y el identificador de versión de los archivos. Los informes destinados a publicación deben preservar la reserva del cliente y aclarar cuándo los datos son ilustrativos.
+- En **Investigación y docencia** (`/articulos`) se presenta la investigación actual, la tarea docente y los trabajos académicos de `PUBLICACIONES` con título, año, autoría y referencia.
 - Al actualizar la experiencia, abrí `/cv` en Chromium y guardá la impresión como `static/docs/Santiago_Bonacci_CV.pdf` en A4, a escala 100 %, sin encabezados ni pies del navegador. Revisá que siga entrando en una página y que funcionen los enlaces.
 - La portada compartida en redes se guarda en `static/editorial/portfolio.jpg` (1200 × 630). Si cambia la presentación, actualizá también esa imagen.
 

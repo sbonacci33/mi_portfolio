@@ -1,7 +1,7 @@
 // La navegación completa permanece visible si JavaScript está deshabilitado.
 const boton = document.querySelector('.toggle');
 const menu = document.getElementById('menu');
-const compacto = window.matchMedia('(max-width: 760px)');
+const compacto = window.matchMedia('(max-width: 870px)');
 
 function desplegar(abierto) {
   boton.setAttribute('aria-expanded', String(abierto));

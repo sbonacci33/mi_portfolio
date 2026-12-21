@@ -24,6 +24,8 @@ def globales():
 def enlace(destino):
     if destino.startswith(("https://", "mailto:")):
         return destino
+    if destino in (sitio.MENSUAL, sitio.CV, sitio.PDF_BALANCE):
+        return url_for("static", filename=destino, v="4")
     if destino.startswith(("docs/", "assets/", "editorial/")):
         return url_for("static", filename=destino)
     if destino == "inicio":
@@ -35,14 +37,13 @@ def vista(slug):
     if slug not in sitio.PAGINAS:
         abort(404)
     titulo, descripcion, seccion = sitio.PAGINAS[slug]
-    plantilla = "caso" if slug in sitio.CASOS else slug
+    plantilla = "balance" if slug == sitio.BALANCE else slug
     return render_template(
         plantilla + ".html",
         titulo=titulo,
         descripcion=descripcion,
         seccion=seccion,
         slug=slug,
-        caso=sitio.CASOS.get(slug),
     )
 
 

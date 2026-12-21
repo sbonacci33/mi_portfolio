@@ -2,32 +2,38 @@
 {% from 'componentes/utiles.html' import publicaciones, recorrido with context %}
 {% block content %}
 <header class="title">
-  <div><p class="label">Producción académica</p><h1>Investigación<span class="period">.</span></h1></div>
+  <div><p class="label">Comunicación · Universidad Nacional de Córdoba</p><h1>Investigación<br>y docencia<span class="period">.</span></h1></div>
   <div>
-    <p>Estudio cómo distintos grupos logran que sus historias lleguen al espacio público. Investigué la representación de las clases sociales en el cine y el trabajo en medios autogestionados.</p>
-    <a class="text-link repertoire" href="#en-curso">Investigación actual y docencia {{ flecha('down') }}</a>
+    <p>Soy docente de la Facultad de Ciencias de la Comunicación y doctorando en Estudios Sociales de América Latina en la UNC. Me interesa cómo se forman las opiniones y qué papel tienen la escuela, los medios y las plataformas en ese proceso.</p>
+    <nav class="local-nav" aria-label="Actividad académica">
+      <a href="#en-curso">Investigación actual {{ flecha('down') }}</a>
+      <a href="#docencia">Docencia {{ flecha('down') }}</a>
+      <a href="#publicaciones">Publicaciones {{ flecha('down') }}</a>
+    </nav>
   </div>
 </header>
-<section aria-label="Publicaciones académicas y ponencias en coautoría" class="collection">
-  {{ publicaciones() }}
-</section>
-<section class="feature blue" id="en-curso">
-  <div><span class="label">Investigación en curso · Córdoba</span>
+<section class="feature blue research-feature" id="en-curso">
+  <div><p class="label">Investigación en curso · Córdoba</p>
     <h2>¿A qué le llaman política los adolescentes?</h2>
   </div>
   <div>
     <p>En clase, estudiantes que decían tener poco interés por la política tenían mucho que contar sobre asuntos públicos. Hablaban de conversaciones familiares, programas de televisión y videos de TikTok.</p>
-    <p>De ahí nace mi pregunta por las experiencias que los jóvenes de 15 a 18 años reconocen como políticas. Me interesa a quiénes les creen, cómo explican un cambio de opinión y qué lugar ocupan la escuela, la familia, los amigos y las plataformas en sus relatos.</p>
+    <p>De ahí nace mi pregunta por las experiencias que los jóvenes de 15 a 18 años reconocen como políticas. Estudio a quiénes les creen, qué los lleva a cambiar de opinión y cómo cuentan esos cambios.</p>
   </div>
 </section>
-<section class="block split">
-  <div><span class="label">Universidad Nacional de Córdoba</span><h2>Docencia y doctorado</h2></div>
+<section class="block split" id="docencia">
+  <div><p class="label">Universidad y escuela secundaria</p><h2>En el aula</h2></div>
   <div class="prose">
-    <p>Doy clases de Teorías Sociológicas I y II en la Facultad de Ciencias de la Comunicación. También acompaño y evalúo trabajos finales de grado. En el nivel secundario trabajo con problemas de comunicación, cultura y sociedad.</p>
-    <p>Entre 2018 y 2021 integré un proyecto de la UNC sobre prácticas de comunicación e identidades laborales en organizaciones autogestionadas.</p>
-    <p>Curso el Doctorado en Estudios Sociales de América Latina en el Centro de Estudios Avanzados de la UNC. Para un seminario del doctorado escribí sobre escuela, hegemonía y socialización política adolescente en tiempos de plataformas digitales.</p>
-    <p>Otra línea de lectura es la relación entre inteligencia artificial y educación, en particular los usos y las percepciones de los docentes.</p>
+    <p>Doy clases de Teorías Sociológicas I y II en la Facultad de Ciencias de la Comunicación. También acompaño y evalúo trabajos finales de grado, desde la formulación de la pregunta hasta el análisis de los materiales.</p>
+    <p>En la escuela secundaria enseño comunicación, cultura y sociedad. Trabajo con noticias, entrevistas y contenidos de las plataformas para discutir cómo se construyen las distintas versiones de un mismo hecho.</p>
+    <p>En el doctorado, que curso en el Centro de Estudios Avanzados de la UNC, escribí sobre escuela, hegemonía y socialización política adolescente. Otra línea de lectura son los usos y las percepciones de la inteligencia artificial entre docentes.</p>
   </div>
+</section>
+<section class="block" id="publicaciones">
+  <div class="section-head"><h2>Publicaciones y ponencias</h2>
+    <p>Mis trabajos en coautoría abordan la representación de las clases sociales en el cine, la comunicación comunitaria y el trabajo en medios autogestionados. Entre 2018 y 2021 integré un proyecto de la UNC sobre estas organizaciones.</p>
+  </div>
+  {{ publicaciones() }}
 </section>
 {{ recorrido('sobre_mi') }}
 {% endblock %}

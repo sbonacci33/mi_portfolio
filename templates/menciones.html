@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% from 'componentes/utiles.html' import banner, recorrido with context %}
+{% block content %}
+<header class="title">
+  <div><p class="label">Monitoreo de prensa · Proyecto propio</p><h1>Buscador de<br>menciones<span class="period">.</span></h1></div>
+  <div>
+    <p>Cuando sigo un tema en varios medios, me interesa saber cómo aparece un nombre en cada noticia. Desarrollé este prototipo para reunir las notas, explorar palabras asociadas y volver al texto original.</p>
+    <a class="text-link repertoire" href="{{ sitio.GITHUB }}/buscador-menciones" target="_blank" rel="noopener">Código y guía de uso {{ flecha() }}</a>
+  </div>
+</header>
+{{ banner('trabajos') }}
+<section class="band split">
+  <div><p class="label">Python · SQLite · Streamlit</p><h2>De la búsqueda a la lectura</h2></div>
+  <div class="prose">
+    <p>El buscador reúne enlaces de DuckDuckGo y cuenta las menciones en las páginas que puede leer. Guarda los resultados en una base de datos y los presenta en un tablero con filtros y opciones de descarga.</p>
+    <p>Las palabras y los pares de palabras que se repiten alrededor de un nombre ayudan a ubicar temas. Después vuelvo a la nota para ver quién habla, a quién cita y qué lugar ocupa la persona en la historia.</p>
+    <p>El alcance de la búsqueda depende de las fuentes indexadas y del acceso a cada página. La frecuencia de una palabra en la prensa, por sí sola, no permite saber qué opina la población.</p>
+    <a class="text-link repertoire" href="{{ enlace('trabajos') }}#mensual">Ver un informe mensual {{ flecha('right') }}</a>
+  </div>
+</section>
+{{ recorrido('trabajos') }}
+{% endblock %}

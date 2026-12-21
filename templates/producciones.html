@@ -1,39 +1,25 @@
 {% extends 'base.html' %}
-{% from 'componentes/utiles.html' import recorrido, reel with context %}
+{% from 'componentes/utiles.html' import recorrido, videos with context %}
 {% block content %}
 <header class="title">
-  <div><p class="label">Coberturas y relatos en video</p><h1>Audiovisuales<span class="period">.</span></h1></div>
-  <div><p>Una selección de producciones que organicé o en las que participé junto a los equipos de Cuchá y del Ministerio de Vinculación y Gestión Institucional de Córdoba.</p>
-  <nav class="local-nav" aria-label="Videos por equipo">
-    {% for id, grupo in sitio.PRODUCCIONES.items() %}
-      <a href="#{{ id }}">{{ grupo.corto }} ({{ grupo.piezas|length }}) {{ flecha('down') }}</a>
-    {% endfor %}
-  </nav></div>
+  <div><p class="label">Archivo</p><h1>Producciones<br>audiovisuales<span class="period">.</span></h1></div>
+  <div><p>Historias, coberturas y piezas de servicio que organicé o en las que participé como parte de distintos equipos de comunicación.</p>
+    <nav class="local-nav" aria-label="Videos por equipo">
+      {% for id, grupo in sitio.PRODUCCIONES.items() %}
+        <a href="#{{ id }}">{{ grupo.corto }} {{ flecha('down') }}</a>
+      {% endfor %}
+    </nav>
+  </div>
 </header>
 {% for id, grupo in sitio.PRODUCCIONES.items() %}
-<section id="{{ id }}" class="film-group">
-  <div class="film-intro">
+<section id="{{ id }}" class="block">
+  <div class="section-head">
     <h2>{{ grupo.nombre }}</h2>
     <p>{{ grupo.enfoque }}</p>
   </div>
-  <div class="reels">
-  {% for pieza in grupo.piezas %}
-    {{ reel(grupo, pieza) }}
-  {% endfor %}
-  </div>
-  <a href="{{ enlace(id) }}" class="text-link">Cómo trabajo {{ 'en Cuchá' if id == 'cucha' else 'en comunicación pública' }} {{ flecha('right') }}</a>
+  {{ videos(id, compacto=(id == 'comunicacion-publica')) }}
+  <a href="{{ enlace(id) }}" class="text-link repertoire">Mi trabajo {{ 'en Cuchá' if id == 'cucha' else 'en comunicación pública' }} {{ flecha('right') }}</a>
 </section>
 {% endfor %}
-<aside class="film-notes">
-  <p>Las cifras de reproducciones corresponden al momento del registro y pueden variar en Instagram.</p>
-  <details>
-    <summary>Más videos de Cuchá</summary>
-    <div class="video-links">
-      {% for nombre, url in sitio.OTROS_VIDEOS_CUCHA %}
-      <a class="text-link" href="{{ url }}" target="_blank" rel="noopener noreferrer">{{ nombre }} {{ flecha() }}</a>
-      {% endfor %}
-    </div>
-  </details>
-</aside>
-{{ recorrido('articulos') }}
+{{ recorrido('trabajos') }}
 {% endblock %}
