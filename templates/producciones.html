@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% from 'componentes/utiles.html' import recorrido, videos with context %}
+{% block content %}
+<header class="title">
+  <div><p class="label">Archivo</p><h1>Producciones<br>audiovisuales<span class="period">.</span></h1></div>
+  <div><p>Historias, coberturas y piezas de servicio que organicé o en las que participé como parte de distintos equipos de comunicación.</p>
+    <nav class="local-nav" aria-label="Videos por equipo">
+      {% for id, grupo in sitio.PRODUCCIONES.items() %}
+        <a href="#{{ id }}">{{ grupo.corto }} {{ flecha('down') }}</a>
+      {% endfor %}
+    </nav>
+  </div>
+</header>
+{% for id, grupo in sitio.PRODUCCIONES.items() %}
+<section id="{{ id }}" class="block">
+  <div class="section-head">
+    <h2>{{ grupo.nombre }}</h2>
+    <p>{{ grupo.enfoque }}</p>
+  </div>
+  {{ videos(id, compacto=(id == 'comunicacion-publica')) }}
+  <a href="{{ enlace(id) }}" class="text-link repertoire">Mi trabajo {{ 'en Cuchá' if id == 'cucha' else 'en comunicación pública' }} {{ flecha('right') }}</a>
+</section>
+{% endfor %}
+{{ recorrido('trabajos') }}
+{% endblock %}

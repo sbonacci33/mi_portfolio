@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+{% from 'componentes/utiles.html' import banner, videos, listado, edicion, recorrido with context %}
+{% block content %}
+<header class="title">
+  <div><p class="label">Gobierno y campañas · Córdoba</p><h1>Comunicación<br>pública<span class="period">.</span></h1></div>
+  <div>
+    <p>Trabajo con equipos de gobierno y de campaña. Mi tarea combina planificación, seguimiento de la agenda pública y análisis de la respuesta de las audiencias.</p>
+    <nav class="local-nav" aria-label="Comunicación pública">
+      <a href="#trayectoria">Trayectoria {{ flecha('down') }}</a>
+      <a href="#informes">Informes {{ flecha('down') }}</a>
+    </nav>
+  </div>
+</header>
+{{ banner('comunicacion-publica') }}
+<section class="band" id="trayectoria" aria-label="Trayectoria en comunicación pública">
+  <article class="stage">
+    <div><p class="label">Desde 2026 · Gobierno de Córdoba</p><h2>Ministerio de Vinculación y Gestión Institucional</h2></div>
+    <div class="prose">
+      <p>Integro el equipo de comunicación del Ministerio. Trabajo con las áreas responsables de cada programa para reunir información, planificar coberturas y preparar materiales de prensa.</p>
+      <p>Cada semana preparo un informe sobre la agenda política de Córdoba para el equipo de comunicación. También analizo comentarios en redes y los contrasto con las demandas que recogen los medios en los barrios.</p>
+    </div>
+  </article>
+  <article class="stage">
+    <div><p class="label">Septiembre y octubre de 2025</p><h2>Campaña legislativa</h2></div>
+    <div class="prose">
+      <p>Participé en el equipo de comunicación de la campaña. Para evaluar cómo cambió la atención del público, comparé la actividad de esos dos meses con el resto del año en TikTok e Instagram.</p>
+      <p>En TikTok, la campaña concentró el 83 % de las visualizaciones anuales. Ese dato permitió distinguir el ritmo habitual de la cuenta del que tuvo durante la elección.</p>
+      <a class="text-link repertoire" href="{{ enlace(sitio.BALANCE) }}">Ver muestra del balance de campaña {{ flecha('right') }}</a>
+    </div>
+  </article>
+  <article class="stage">
+    <div><p class="label">2024 · Asesoría técnica</p><h2>Legislatura de Córdoba</h2></div>
+    <div class="prose">
+      <p>En la Legislatura de la Provincia de Córdoba trabajé como asesor técnico en comunicación. Participé en la planificación de la estrategia digital y en la elaboración de contenidos para explicar la actividad legislativa.</p>
+      <p>Analicé el rendimiento de las publicaciones para orientar la elección de temas y formatos.</p>
+    </div>
+  </article>
+</section>
+<section id="informes" class="block split">
+  <div><p class="label">Prensa y audiencias</p><h2>Informes y monitoreo</h2>
+    <p class="aside">Una nota que menciona a una institución y una entrevista en profundidad pueden sumar una aparición cada una. En mis informes analizo qué espacio tuvo cada voz y con qué temas se la asoció.</p>
+  </div>
+  {% set seleccion = [] %}
+  {% for clave, ficha in sitio.INFORMES.items() %}
+    {% set _ = seleccion.append((ficha.titulo, edicion(ficha), 'trabajos#' + clave)) %}
+  {% endfor %}
+  {{ listado(seleccion + [('Buscador de menciones', 'Herramienta para explorar la cobertura de prensa', 'menciones'), ('Balance de campaña', 'Muestra · TikTok e Instagram · 2025 · PDF', sitio.PDF_BALANCE)]) }}
+</section>
+<section class="block small-archive" id="videos">
+  <div class="section-head"><h2>Colaboraciones audiovisuales</h2><p>Una selección de piezas en las que participé junto al equipo del Ministerio.</p></div>
+  {{ videos('comunicacion-publica', compacto=true) }}
+</section>
+{{ recorrido('trabajos') }}
+{% endblock %}

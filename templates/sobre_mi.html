@@ -1,63 +1,85 @@
-{% extends "base.html" %}
+{% extends 'base.html' %}
+{% from 'componentes/utiles.html' import cv, listado, certificados with context %}
 {% block content %}
-
-<header class="py-5 text-white header-bg-1">
-    <div class="container px-5 text-center">
-        <h1 class="display-4 fw-bolder">Sobre mí</h1>
-        <p class="lead">Un recorrido personal y profesional</p>
-        <a class="btn btn-primary mt-3" href="{{ url_for('render_page', page='cv') }}">Ver CV completo</a>
+<header class="title">
+  <div><p class="label location">Santiago Bonacci · Córdoba, Argentina</p><h1>Sobre mí<span class="period">.</span></h1></div>
+  <div>
+    <p>Soy licenciado en Comunicación Social, cofundador de Cuchá y docente de la Universidad Nacional de Córdoba. Trabajo en comunicación pública y estudio cómo se forman las opiniones.</p>
+    <div class="actions">
+      {{ cv(true) }}
+      <a class="text-link" href="{{ enlace('cv') }}">Ver currículum {{ flecha('right') }}</a>
     </div>
+  </div>
 </header>
-
-<section class="py-5">
-    <div class="container px-5">
-        <div class="row gx-5 justify-content-center">
-            <div class="col-lg-8">
-                <p class="lead">
-                    <strong>Datos para gestión pública, con capacidad de síntesis y narrativa verificable</strong>
-                </p>
-
-                <div class="text-center my-4">
-                    <img src="{{ url_for('static', filename='assets/sobremi.jpeg') }}"
-                        alt="Santiago Bonacci"
-                        class="img-fluid img-mod responsive-img"
-                        style="max-height: 450px;">
-                </div>
-
-                <p>
-                    Trabajo en la intersección entre comunicación política, análisis de datos y producción de conocimiento en ciencias sociales.
-                </p>
-                <p>
-                    Soy licenciado en Comunicación Social y desarrollo investigación en comunicación política y espacio público digital en América Latina. Mi trabajo analiza cómo discute política la ciudadanía en el entorno digital y qué condiciones determinan que ciertos temas escalen y adquieran centralidad política en contextos subnacionales.
-                </p>
-                <p>
-                    Me desempeño como docente e investigador en la UNC (cátedra Teorías Sociológicas, Licenciatura en Comunicación Social) y formo parte del equipo de comunicación del Ministerio de Vinculación y Gestión Institucional de la Provincia de Córdoba. Anteriormente, fui asesor en la Legislatura de Córdoba.
-                </p>
-                <p>
-                    Trabajo con datos cuantitativos y cualitativos: análisis de redes sociales, monitoreo de agenda, métricas de conversación digital, KPIs de gestión y tableros ejecutivos. Herramientas: Excel avanzado + Power Query, Power BI, Tableau, Python (pandas), SQL (nota 10, Coderhouse), IA aplicada (GPT).
-                </p>
-                <p>
-                    Busco vincularme con equipos, proyectos y organizaciones que trabajen en comunicación política, análisis de opinión pública y datos aplicados a la gestión pública o la consultoría en América Latina.
-                </p>
-
-                <h3 class="fw-bolder mt-5">Perfil</h3>
-                <p><strong>Analista de Datos e Información para la Gestión Pública</strong></p>
-                <p>Integro diagnóstico, priorización y seguimiento con indicadores. Mi abordaje busca que la información sea operativa: planes claros, definiciones consistentes, tableros simples y reportes periódicos orientados a decisiones.</p>
-
-                <h3 class="fw-bolder mt-4">Experiencia en comunicación pública y política (como diferencial)</h3>
-                <p>Tengo experiencia en entornos institucionales y políticos, donde la calidad de la información importa: síntesis ejecutiva, coordinación, rendición de cuentas y comunicación de resultados. Participé en equipos de comunicación de campañas y espacios de gestión, aportando planificación, producción y análisis de métricas para orientar decisiones.</p>
-
-                <div class="bg-light p-4 rounded-3 mt-5">
-                    <h4 class="fw-bold mb-3">Más información</h4>
-                    <p class="mb-3">Si querés conocer proyectos (dashboards, informes, automatizaciones) y mi stack de herramientas, podés ver el portfolio y el CV completo.</p>
-                    <div class="d-flex flex-column flex-sm-row gap-3">
-                        <a class="btn btn-outline-primary" href="{{ url_for('render_page', page='trabajos') }}">Ver portfolio</a>
-                        <a class="btn btn-primary" href="{{ url_for('render_page', page='cv') }}">Ver CV completo</a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
+<section class="split biography">
+  <div>
+    <img class="portrait" src="{{ enlace('assets/sobremi.jpeg') }}" alt="Santiago Bonacci frente a una proyección de luces azules y violetas" width="959" height="508">
+    <nav class="local-nav" aria-label="Mi recorrido">
+      <a href="#trayectoria">Trayectoria {{ flecha('down') }}</a>
+      <a href="#formacion">Formación {{ flecha('down') }}</a>
+      <a href="#datos">Análisis de datos {{ flecha('down') }}</a>
+    </nav>
+  </div>
+  <div class="prose">
+    <h2>Qué puedo aportar</h2>
+    <p>En un informe sobre demandas en Córdoba me encontré con dos datos sobre un mismo lugar. Se había anunciado la ampliación de un camino. En los comentarios, los vecinos pedían agua potable.</p>
+    <p>Si hubiera mirado solo el mapa, habría parecido que el anuncio respondía al reclamo. Por eso combino el análisis de datos con la lectura de noticias y testimonios. También trabajo con entrevistas, encuestas y grupos focales.</p>
+    <p>Con esa información ayudo a los equipos a elegir prioridades, preparar una respuesta y planificar cómo contar lo que hacen.</p>
+    <a class="text-link repertoire" href="{{ enlace('trabajos#comentarios') }}">Ver la muestra sobre demandas {{ flecha('right') }}</a>
+  </div>
 </section>
-
+<section class="block" id="trayectoria">
+  <div class="section-head"><h2>Dónde trabajo</h2></div>
+  <article class="stage">
+    <div><p class="label">Comunicación pública</p><h3>Gobierno de Córdoba</h3></div>
+    <div class="prose">
+      <p>Trabajo en el equipo de comunicación del Ministerio de Vinculación y Gestión Institucional. Planifico coberturas con las áreas de gobierno, preparo materiales de prensa y elaboro un informe semanal sobre la agenda política provincial.</p>
+      <p>Antes fui asesor técnico en comunicación en la Legislatura de Córdoba y participé en la campaña legislativa de 2025, donde analicé cómo cambiaba la atención del público en redes.</p>
+      <a class="text-link repertoire" href="{{ enlace('comunicacion-publica') }}">Mi recorrido en comunicación pública {{ flecha('right') }}</a>
+    </div>
+  </article>
+  <article class="stage">
+    <div><p class="label">Trabajo editorial · Desde 2022</p><h3>Cuchá</h3></div>
+    <div class="prose">
+      <p>Cofundé Cuchá, un medio digital de Córdoba. Defino la agenda junto con el equipo, escribo y edito notas, hago entrevistas y produzco piezas audiovisuales. También preparo informes de audiencia que usamos para decidir qué temas retomar y qué formatos probar.</p>
+      <a class="text-link repertoire" href="{{ enlace('cucha') }}">Notas, videos y audiencias {{ flecha('right') }}</a>
+    </div>
+  </article>
+  <article class="stage">
+    <div><p class="label">Docencia e investigación</p><h3>La universidad y la escuela</h3></div>
+    <div class="prose">
+      <p>Desde 2017 doy clases en la Facultad de Ciencias de la Comunicación de la UNC, donde enseño Teorías Sociológicas I y II. También soy docente de secundaria. De las conversaciones en el aula nació mi interés por estudiar qué entienden los adolescentes por política y a quiénes les creen.</p>
+      <p>Acompaño y evalúo trabajos finales de grado. Desde 2022 también asesoro a quienes escriben textos académicos en el diseño de la investigación, el análisis y la escritura.</p>
+      <a class="text-link repertoire" href="{{ enlace('articulos') }}">Investigación y publicaciones {{ flecha('right') }}</a>
+    </div>
+  </article>
+</section>
+<section class="block split" id="formacion">
+  <div><p class="label">Universidad Nacional de Córdoba</p><h2>Qué estudié</h2></div>
+  <div class="prose">
+    <p>Me recibí de licenciado en Comunicación Social en 2013, con orientación audiovisual. En mi tesina estudié cómo el cine de Pablo Trapero representa las diferencias de clase.</p>
+    <p>Después cursé seminarios de posgrado en Antropología Social. Actualmente curso el Doctorado en Estudios Sociales de América Latina en el Centro de Estudios Avanzados de la UNC. En mi tesis estudio cómo los adolescentes de Córdoba reconocen y narran experiencias políticas en su vida cotidiana.</p>
+    <a class="text-link repertoire" href="{{ enlace('articulos#en-curso') }}">Conocer mi investigación doctoral {{ flecha('right') }}</a>
+  </div>
+</section>
+<section class="block split education" id="datos">
+  <div>
+    <p class="label">Formación complementaria · 2025</p>
+    <h2>Análisis de datos</h2>
+    <p class="aside">Cursé Análisis de Datos en Mundos E y completé cursos de Excel, Python, Tableau y Power BI en Coderhouse. En los proyectos de formación trabajé con bases de datos, tableros y visualizaciones.</p>
+    <h3>Certificados de Coderhouse</h3>
+    {{ certificados() }}
+  </div>
+  <div>
+    <p class="label">Proyectos de formación</p>
+    {{ listado([('Síntesis Estratégica', 'Python y Django · Portal de informes', 'sintesis')] + sitio.FORMACION) }}
+  </div>
+</section>
+<section class="feature yellow">
+  <h2>Lo que quiero seguir investigando</h2>
+  <div>
+    <p>Me interesa entender cómo un problema que empieza en una escuela, un barrio o un lugar de trabajo llega a convertirse en un tema de debate público. Esa pregunta atraviesa lo que hago en el aula, en un medio y en un equipo de comunicación.</p>
+    <a class="text-link" href="{{ enlace('contacto') }}">Hablemos {{ flecha('right') }}</a>
+  </div>
+</section>
 {% endblock %}

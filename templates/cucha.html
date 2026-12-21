@@ -1,177 +1,72 @@
-{% extends "base.html" %}
+{% extends 'base.html' %}
+{% from 'componentes/utiles.html' import banner, externos_cucha, notas, listado, videos, recorrido with context %}
 {% block content %}
-
-<!-- Header -->
-<header class="py-5 text-white text-center header-bg-2">
-    <div class="container px-5">
-        <h1 class="display-4 fw-bolder">Cuchá</h1>
-        <p class="lead mb-0">Historias, análisis y mirada crítica sobre Córdoba</p>
-    </div>
+<header class="title">
+  <div>
+    <p class="label">Cofundador y editor · Desde 2022</p>
+    <h1>Cuchá<span class="period">.</span></h1>
+    {{ externos_cucha() }}
+  </div>
+  <div>
+    <p>En 2022 cofundé Cuchá, un medio digital de Córdoba. Con el equipo definimos qué historias de la provincia vale la pena contar, qué voces buscar y desde dónde abordar cada tema.</p>
+    <p>Escribo y edito notas, hago entrevistas y produzco contenidos audiovisuales. Para la web reconstruyo los antecedentes de una historia y busco a sus protagonistas. En un reel, el desafío es elegir la escena que mejor la cuenta. Para las redes también escribo títulos, textos e hilos.</p>
+    <nav class="local-nav" aria-label="Trabajos en Cuchá">
+      <a href="#audiencias">Audiencias {{ flecha('down') }}</a>
+      <a href="#notas">Notas {{ flecha('down') }}</a>
+      <a href="#videos">Videos {{ flecha('down') }}</a>
+    </nav>
+  </div>
 </header>
-
-<!-- Presentación -->
-<section class="py-5">
-    <div class="container px-5">
-        <div class="row justify-content-center">
-            <div class="col-lg-10 text-center">
-                <p class="mb-4">
-                    <strong>Cuchá</strong> es un medio digital que cofundé junto a colegas de la comunicación, con el propósito de contar
-                    <strong>historias relevantes, invisibilizadas o necesarias</strong> para Córdoba.
-                </p>
-                <p class="mb-4">
-                    Es un proyecto autogestionado que combina <strong>periodismo, análisis y sensibilidad narrativa</strong>
-                    para abordar temáticas sociales, culturales, políticas y tecnológicas desde una mirada crítica y situada.
-                </p>
-                <p class="mb-4">
-                    Ponemos especial énfasis en la <strong>comunicación digital</strong> y en construir una comunidad activa en redes,
-                    generando intercambio y participación permanente.
-                </p>
-                <p class="mb-4">
-                    Además de ser cofundador, participo activamente en la producción de contenidos: escribo artículos, realizo investigaciones y creo <strong>contenidos para redes sociales y producciones audiovisuales</strong>.
-                </p>
-                <p class="mb-4">
-                    Te invito a explorar <a href="https://cucha.com.ar/" target="_blank"><strong>la web de Cuchá</strong></a> y conocer todas las notas, videos y coberturas que realizamos.
-                </p>
-            </div>
-        </div>
-
-        <!-- Enlaces sociales -->
-        <div class="text-center my-4">
-            <h5 class="fw-bold mb-3">🌐 Seguinos en redes</h5>
-            <div class="d-flex justify-content-center flex-wrap gap-2">
-                <a href="https://www.instagram.com/cucha.cba/" class="btn btn-outline-danger" target="_blank">📸 Instagram</a>
-                <a href="https://x.com/CuchaCba" class="btn btn-outline-primary" target="_blank">🐦 Twitter</a>
-                <a href="https://www.facebook.com/CuchaCba/" class="btn btn-outline-primary" target="_blank">📘 Facebook</a>
-                <a href="https://www.tiktok.com/@cucha.cordoba?lang=es" class="btn btn-outline-dark" target="_blank">🎥 TikTok</a>
-            </div>
-        </div>
-
-        <!-- Logo -->
-        <div class="text-center my-5">
-            <img src="{{ url_for('static', filename='assets/CUCHÁ_Logo-10.png') }}" alt="Logo de Cuchá" class="img-fluid logo-img responsive-img" />
-        </div>
-
-        <!-- Notas destacadas -->
-        <div class="mt-5">
-            <h4 class="mb-2">📝 Notas escritas por mí</h4>
-            <p class="text-muted">Algunas de las publicaciones que forman parte de mi trabajo en Cuchá, entre muchas otras producciones editoriales y audiovisuales.</p>
-
-            <div class="row gy-4">
-
-                <!-- Nota 1 -->
-                <div class="col-md-6">
-                    <div class="card border-0 shadow-sm">
-                        <div class="card-body">
-                            <h5 class="card-title">Soberanía caminada</h5>
-                            <p class="card-text">Presencias clave en la historia de Malvinas: María “La Grande” y el Gaucho Rivero.</p>
-                            <a href="https://cucha.com.ar/soberania-caminada-maria-la-grande-y-el-gaucho-rivero-dos-presencias-clave-en-la-historia-de-malvinas/" class="btn btn-sm btn-primary" target="_blank">Leer nota</a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Nota 2 -->
-                <div class="col-md-6">
-                    <div class="card border-0 shadow-sm">
-                        <div class="card-body">
-                            <h5 class="card-title">La televisión en Córdoba</h5>
-                            <p class="card-text">Un estudio revela el alto consumo televisivo en la ciudad y el rol de las redes como fuente informativa.</p>
-                            <a href="https://cucha.com.ar/la-television-un-medio-vigente-entre-los-cordobeses/" class="btn btn-sm btn-primary" target="_blank">Leer nota</a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Nota 3 -->
-                <div class="col-md-6">
-                    <div class="card border-0 shadow-sm">
-                        <div class="card-body">
-                            <h5 class="card-title">A corazón abierto</h5>
-                            <p class="card-text">Entrevista a Julieta Cementerio: fotografía, cicatrices y cuerpos que cuentan historias.</p>
-                            <a href="https://cucha.com.ar/a-corazon-abierto-entrevista-a-la-fotografa-julieta-cementerio/" class="btn btn-sm btn-primary" target="_blank">Leer nota</a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Nota 4 -->
-                <div class="col-md-6">
-                    <div class="card border-0 shadow-sm">
-                        <div class="card-body">
-                            <h5 class="card-title">¿Qué medios consumimos?</h5>
-                            <p class="card-text">Investigación sobre hábitos mediáticos y tecnológicos de los cordobeses.</p>
-                            <a href="https://cucha.com.ar/cuales-son-los-medios-mas-consumidos-por-los-cordobeses/" class="btn btn-sm btn-primary" target="_blank">Leer nota</a>
-                        </div>
-                    </div>
-                </div>
-
-            </div>
-        </div>
-
-        <!-- Videos virales -->
-        <div class="mt-5">
-            <h4 class="mb-2">🎬 Videos virales en redes</h4>
-            <p class="text-muted">A continuación se muestran previsualizaciones de algunos de los videos con mayor alcance,
-                interacciones y seguidores en Cuchá.</p>
-
-            <div class="row gy-2 video-grid">
-
-                <!-- Video 1 -->
-                <div class="col-md-6">
-                    <div class="card border-0 shadow-sm">
-                        <div class="ratio ratio-9x16">
-                            <iframe src="https://www.tiktok.com/embed/v2/7534335335875071238" style="border:none;overflow:hidden;" scrolling="no" allowfullscreen></iframe>
-                        </div>
-                        <div class="card-body text-center">
-                            <a href="https://www.tiktok.com/@cucha.cordoba/video/7534335335875071238" class="btn btn-sm btn-primary"
-                               data-gtag="social_click" data-category="short" data-platform="tiktok" data-url="https://www.tiktok.com/@cucha.cordoba/video/7534335335875071238" target="_blank">Ver en TikTok</a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Video 2 -->
-                <div class="col-md-6">
-                    <div class="card border-0 shadow-sm">
-                        <div class="ratio ratio-9x16">
-                            <iframe src="https://www.tiktok.com/embed/v2/7498928102798658821" style="border:none;overflow:hidden;" scrolling="no" allowfullscreen></iframe>
-                        </div>
-                        <div class="card-body text-center">
-                            <a href="https://www.tiktok.com/@cucha.cordoba/video/7498928102798658821" class="btn btn-sm btn-primary"
-                               data-gtag="social_click" data-category="short" data-platform="tiktok" data-url="https://www.tiktok.com/@cucha.cordoba/video/7498928102798658821" target="_blank">Ver en TikTok</a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Video 3 -->
-                <div class="col-md-6">
-                    <div class="card border-0 shadow-sm">
-                        <div class="ratio ratio-9x16">
-                            <iframe src="https://www.instagram.com/reel/DJrCWrou7J1/embed" style="border:none;overflow:hidden;" scrolling="no" allowfullscreen></iframe>
-                        </div>
-                        <div class="card-body text-center">
-                            <a href="https://www.instagram.com/cucha.cba/reel/DJrCWrou7J1/" class="btn btn-sm btn-danger"
-                               data-gtag="social_click" data-category="short" data-platform="instagram" data-url="https://www.instagram.com/cucha.cba/reel/DJrCWrou7J1/" target="_blank">Ver en Instagram</a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Video 4 -->
-                <div class="col-md-6">
-                    <div class="card border-0 shadow-sm">
-                        <div class="ratio ratio-9x16">
-                            <iframe src="https://www.instagram.com/reel/DLLepydPZ46/embed" style="border:none;overflow:hidden;" scrolling="no" allowfullscreen></iframe>
-                        </div>
-                        <div class="card-body text-center">
-                            <a href="https://www.instagram.com/cucha.cba/reel/DLLepydPZ46/" class="btn btn-sm btn-danger"
-                               data-gtag="social_click" data-category="short" data-platform="instagram" data-url="https://www.instagram.com/cucha.cba/reel/DLLepydPZ46/" target="_blank">Ver en Instagram</a>
-                        </div>
-                    </div>
-                </div>
-
-            </div>
-
-            <p class="text-muted mt-3"><small>Los videos fueron producidos, editados y publicados por mí en las redes de Cuchá.</small></p>
-        </div>
-
-
+{{ banner('cucha') }}
+<section class="band" id="audiencias">
+  <div class="audience-intro">
+    <div class="audience-stat">
+      <strong>{{ sitio.CUCHA_SEGUIDORES }}</strong>
+      <a class="text-link" href="{{ sitio.CUCHA_IG }}" target="_blank" rel="noopener noreferrer">Seguidores en Instagram {{ flecha() }}</a>
+      <small class="caption">{{ sitio.CUCHA_CORTE }} · Cifra aproximada</small>
     </div>
+    <div>
+      <h2>La comunidad de Cuchá</h2>
+      <p>Preparo informes periódicos de audiencia para el equipo editorial. Comparo temas, formatos y horarios para decidir qué historias retomar y cómo llegar a nuevos lectores.</p>
+      <p>El reel sobre la censura al cuarteto, por ejemplo, sumó <strong>1.097 seguidores</strong> en junio de 2025. Para distinguir el efecto de ese video del rendimiento habitual del medio, comparé el promedio de vistas del trimestre con la mediana.</p>
+    </div>
+  </div>
+  <figure class="comparison">
+    <figcaption>Crecimiento de los reels de Instagram · Primer trimestre de 2025 frente al último de 2024</figcaption>
+    <div class="numbers">
+      <div><strong>+140 %</strong><span>Visualizaciones</span><small>De 298.013 a 715.939</small></div>
+      <div><strong>+39 %</strong><span>Vistas por reel</span><small>De 27.092 a 37.681 en promedio</small></div>
+      <div><strong>+74 %</strong><span>Seguimientos registrados</span><small>De 1.879 a 3.269 en los reels con datos</small></div>
+    </div>
+    <p>Pasamos de 11 a 19 reels por trimestre. El promedio por video también creció en unas 10.600 vistas.</p>
+    <small class="caption">Fuente para ambos trimestres · Meta Business Suite. Hay datos de seguimientos en 10 de los 11 reels del primer período y en 18 de los 19 del segundo. El 74 % compara las altas atribuidas a esas piezas, sin descontar las bajas de la cuenta.</small>
+  </figure>
+  <div class="split report-list">
+    <div><h3>Muestras de los informes periódicos</h3><p class="aside">Comparto dos muestras de mi trabajo con las métricas de Cuchá. Una reúne el análisis de 94 publicaciones del segundo trimestre de 2025. La otra sigue la evolución de la audiencia entre junio de 2023 y julio de 2025.</p></div>
+    {{ listado(sitio.INFORMES_CUCHA) }}
+  </div>
 </section>
-
+<section class="block" id="notas">
+  <div class="section-head">
+    <h2>Notas y entrevistas</h2>
+    <p>Si cada vez más personas se informan por redes, ¿qué lugar ocupa el televisor en casa? Para responder esa pregunta en Cuchá, trabajé con datos de la UNC sobre los hábitos de los cordobeses.</p>
+  </div>
+  {{ notas() }}
+</section>
+<section class="block" id="videos">
+  <div class="section-head">
+    <h2>Producción audiovisual</h2>
+    <p>{{ sitio.PRODUCCIONES.cucha.enfoque }}</p>
+  </div>
+  {{ videos('cucha') }}
+  <details class="other-films">
+    <summary>Más videos de Cuchá</summary>
+    <div class="video-links">
+      {% for nombre, url in sitio.OTROS_VIDEOS_CUCHA %}
+      <a class="text-link" href="{{ url }}" target="_blank" rel="noopener noreferrer">{{ nombre }} {{ flecha() }}</a>
+      {% endfor %}
+    </div>
+  </details>
+</section>
+{{ recorrido('comunicacion-publica') }}
 {% endblock %}

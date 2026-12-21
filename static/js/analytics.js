@@ -28,7 +28,7 @@
       url,
       ext,
       isDownload: DOWNLOAD_EXTENSIONS.has(ext),
-      isOutbound: url.host !== window.location.host,
+      isOutbound: url.protocol.startsWith("http") && url.host !== window.location.host,
     };
   }
 
@@ -119,60 +119,10 @@
     onScroll();
   }
 
-  function bindShortsView() {
-    const selector = 'iframe[src*="tiktok.com"], iframe[src*="instagram.com"]';
-    const iframes = Array.from(document.querySelectorAll(selector));
-    if (!('IntersectionObserver' in window) || iframes.length === 0) return;
-
-    const seen = new WeakSet();
-    const timers = new WeakMap();
-
-    const observer = new IntersectionObserver(
-      function (entries) {
-        entries.forEach(function (entry) {
-          const el = entry.target;
-          if (seen.has(el)) return;
-
-          if (entry.isIntersecting && (entry.intersectionRatio || 0) >= 0.5) {
-            if (!timers.has(el)) {
-              const timeoutId = setTimeout(function () {
-                seen.add(el);
-                timers.delete(el);
-
-                const src = (el.getAttribute('src') || '').toLowerCase();
-                const platform = src.includes('tiktok.com')
-                  ? 'tiktok'
-                  : src.includes('instagram.com')
-                  ? 'instagram'
-                  : 'unknown';
-
-                sendEvent('short_view', {
-                  platform,
-                  path: window.location.pathname,
-                });
-                observer.unobserve(el);
-              }, 1500);
-
-              timers.set(el, timeoutId);
-            }
-          } else if (timers.has(el)) {
-            clearTimeout(timers.get(el));
-            timers.delete(el);
-          }
-        });
-      },
-      { threshold: [0, 0.5, 1] }
-    );
-
-    iframes.forEach(function (iframe) {
-      observer.observe(iframe);
-    });
-  }
 
   document.addEventListener('DOMContentLoaded', function () {
     bindDataGtagClicks();
     bindLinkTracking();
     bindScrollDepth();
-    bindShortsView();
   });
 })();

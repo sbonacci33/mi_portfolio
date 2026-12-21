@@ -1,70 +1,64 @@
-{% extends "base.html" %}
+{% extends 'base.html' %}
+{% from 'componentes/utiles.html' import listado, edicion, recorrido with context %}
 {% block content %}
-
-<header class="py-5 text-white text-center header-bg-1">
-    <div class="container px-5">
-        <h1 class="display-4 fw-bolder">Síntesis Estratégica</h1>
-        <p class="lead mb-0">Comunicación, datos y estrategia en un solo lugar</p>
+<header class="title">
+  <div><p class="label">Proyecto de formación · Python y Django</p><h1>Síntesis<br>Estratégica<span class="period">.</span></h1></div>
+  <div>
+    <p>Diseñé un observatorio de contenidos digitales para que un equipo pueda publicar informes, encontrar lo que ya investigó sobre un tema y compartir comentarios sobre cada documento.</p>
+    <div class="actions">
+      <a class="btn" href="{{ sitio.SINTESIS }}" target="_blank" rel="noopener noreferrer">Visitar el sitio {{ flecha() }}</a>
+      <a class="text-link" href="#archivo">Probar el buscador {{ flecha('down') }}</a>
     </div>
+    <small class="caption">El sitio original puede tardar en cargar. Abajo podés explorar el archivo de muestra.</small>
+  </div>
 </header>
-
-<section class="py-5">
-    <div class="container px-5">
-        <div class="row gx-5 justify-content-center">
-            <div class="col-lg-10">
-                <p class="fs-5">
-                    <strong>Síntesis Estratégica</strong> es un proyecto que desarrollé en el marco del curso de Python dictado por Coderhouse, en el que obtuve una calificación final de 10.
-                    El objetivo del curso era crear una aplicación web desde cero, aplicando conocimientos adquiridos en programación backend, diseño de base de datos y desarrollo con Django.
-                </p>
-
-                <!-- Logo -->
-                <div class="text-center my-4">
-                    <img src="{{ url_for('static', filename='assets/sinest.png') }}" alt="Logo de Síntesis Estratégica" class="img-fluid logo-img responsive-img" />
-                </div>
-
-                <p class="fs-5">
-                    La web funciona como una plataforma profesional desde donde presento mi perfil, formación y experiencia en comunicación digital, junto con una oferta de servicios centrados en análisis de datos de consumo y asesoría estratégica.
-                </p>
-
-                <p class="fs-5">
-                    Entre sus funcionalidades principales, incluye un portal de informes digitales con carga, edición, búsqueda y eliminación de contenidos, un sistema de suscripción con validación, y proyecciones de evolución como autenticación de usuarios, paginación, comentarios, y hasta el uso de inteligencia artificial.
-                </p>
-
-                <p class="fs-5">
-                    Utilicé <strong>Django</strong> como framework de desarrollo, diseñando y programando la web de forma autónoma. Todo el proyecto fue desplegado en la nube usando la plataforma <strong>Render</strong>, lo que permite accederlo online desde cualquier dispositivo.
-                </p>
-
-                <p class="fs-5">
-                    Esta página representa la síntesis entre mi formación en comunicación, mi interés por el análisis de datos y mis capacidades técnicas para construir soluciones digitales útiles, claras y bien diseñadas.
-                </p>
-
-                <!-- Imagen trabajo -->
-                <div class="d-flex justify-content-center my-4">
-                    <img src="{{ url_for('static', filename='assets/trabajo10.png') }}"
-                        alt="Imagen de trabajo"
-                        class="img-fluid rounded shadow"
-                        style="max-width: 100%; height: auto; max-width: 600px;" />
-                </div>
-
-                <!-- Certificado -->
-                <div class="text-center my-5">
-                    <h4 class="mb-3">📜 Certificación obtenida</h4>
-                    <div class="d-flex justify-content-center">
-                        <img src="{{ url_for('static', filename='assets/Certificado Python.png') }}"
-                            alt="Certificado de Python"
-                            class="img-fluid rounded shadow"
-                            style="max-width: 100%; height: auto; max-width: 500px;" />
-                    </div>
-                </div>
-
-
-                <!-- Enlace al sitio -->
-                <div class="text-center mt-4">
-                    <a href="https://sintesisestrategica.onrender.com" target="_blank" class="btn btn-primary btn-lg">🌐 Visitar sitio web</a>
-                </div>
-            </div>
-        </div>
+<section id="archivo" class="catalogue">
+  <div class="catalogue-head">
+    <div>
+      <p class="label">Demostración interactiva</p>
+      <h2>Archivo de informes</h2>
     </div>
+    <img width="200" src="{{ enlace('assets/sinest.png') }}" alt="Síntesis Estratégica, Observatorio de contenidos digitales">
+  </div>
+  <p>En esta versión del buscador podés explorar muestras de mis informes de comunicación pública y de Cuchá, junto con un modelo de reporte mensual.</p>
+  <div class="query" hidden>
+    <label for="consulta">Buscar por título, tema o resumen</label>
+    <div>
+      <input id="consulta" type="search" placeholder="Córdoba, Cuchá…" autocomplete="off">
+      <button type="button" data-limpiar>Limpiar</button>
+    </div>
+    <p role="status" aria-live="polite" aria-atomic="true"></p>
+  </div>
+  <ul class="shelf">
+    {% for ficha in sitio.INFORMES.values() %}
+    <li>
+      <a href="{{ enlace(ficha.archivo) }}" target="_blank" rel="noopener">
+        <span class="label">{{ ficha.tipo }}</span>
+        <span class="note-title">{{ ficha.titulo }}<small>{{ edicion(ficha) }}. {{ ficha.resumen }}</small></span>
+        <span class="more">Ver PDF {{ flecha() }}</span>
+      </a>
+    </li>
+    {% endfor %}
+    {% for tema, nombre, resumen, archivo in [
+        ('Cuchá', 'Audiencias de Cuchá en Instagram', 'Muestra del segundo trimestre de 2025. Análisis de 94 publicaciones, sus formatos y horarios.', sitio.TRIMESTRAL),
+        ('Comunicación pública', 'Balance de campaña', 'Muestra del balance de la campaña legislativa de 2025. Evolución de las visualizaciones y los seguidores en TikTok e Instagram.', sitio.PDF_BALANCE)] %}
+    <li>
+      <a href="{{ enlace(archivo) }}" target="_blank" rel="noopener">
+        <span class="label">{{ tema }}</span>
+        <span class="note-title">{{ nombre }}<small>{{ resumen }}</small></span>
+        <span class="more">Ver PDF {{ flecha() }}</span>
+      </a>
+    </li>
+    {% endfor %}
+  </ul>
 </section>
-
+<section class="block split">
+  <div><p class="label">Coderhouse · Proyecto final de Python</p><h2>Cómo lo desarrollé</h2></div>
+  <div class="prose">
+    <p>En el proyecto original armé una base de datos en Django con títulos, resúmenes, categorías y autores. Así, quien busca un informe puede encontrarlo aunque haya olvidado el nombre del archivo.</p>
+    <p>También incorporé perfiles de usuario, permisos de edición y comentarios en cada informe. La demostración de esta página permite buscar y abrir los PDF sin crear una cuenta.</p>
+    {{ listado([('Código del portal', 'Python y Django · GitHub', sitio.GITHUB + '/sintesis_estrategica'), ('Primera versión', 'Carga y búsqueda de datos · GitHub', sitio.GITHUB + '/TuPrimeraPagina-Bonacci'), ('Mi formación en datos', 'Cursos, certificados y proyectos', 'sobre_mi#datos')]) }}
+  </div>
+</section>
+{{ recorrido('trabajos') }}
 {% endblock %}

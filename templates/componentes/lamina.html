@@ -1,0 +1,27 @@
+<div class="plate" aria-hidden="true">
+  <svg viewBox="0 0 560 500" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <pattern id="puntos" width="15" height="15" patternUnits="userSpaceOnUse">
+        <circle cx="7.5" cy="7.5" r="1.85" fill="currentColor"/>
+      </pattern>
+      <pattern id="rayas" width="12" height="12" patternUnits="userSpaceOnUse">
+        <path d="M0 0h6v12H0z" fill="currentColor"/>
+      </pattern>
+      <path id="cruz" d="M-7 0H7M0 -7V7" stroke="currentColor" stroke-width="1.3"/>
+    </defs>
+    <g stroke="currentColor" stroke-width="1.2">
+      <path d="M18 278H540M281 9V486"/>
+      <circle cx="281" cy="258" r="210"/>
+    </g>
+    <circle class="sun" cx="190" cy="176" r="148" fill="var(--red)"/>
+    <path d="M351 76a140 140 0 0 1 0 280Z" fill="url(#rayas)"/>
+    <path d="M281 278V478A200 200 0 0 1 81 278Z" fill="var(--blue)"/>
+    <circle cx="400" cy="366" r="101" fill="var(--yellow)"/>
+    <path d="M43 346 391 23l45 48L88 394Z" fill="currentColor"/>
+    <path d="m77 428 392-364" stroke="currentColor" stroke-width="1.6"/>
+    <path d="M65 465H515" stroke="currentColor" stroke-width="1.4"/>
+    <path d="M300 315h105v105H300z" fill="url(#puntos)"/>
+    <use href="#cruz" x="20" y="31"/><use href="#cruz" x="535" y="31"/>
+    <use href="#cruz" x="20" y="465"/><use href="#cruz" x="535" y="465"/>
+  </svg>
+</div>

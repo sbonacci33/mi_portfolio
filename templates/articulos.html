@@ -1,96 +1,64 @@
-{% extends "base.html" %}
+{% extends 'base.html' %}
+{% from 'componentes/utiles.html' import publicaciones, recorrido with context %}
 {% block content %}
-
-<!-- Header con fondo -->
-<header class="py-5 text-white text-center header-bg-1">
-    <div class="container px-5">
-        <h1 class="display-4 fw-bolder">Artículos Académicos</h1>
-        <p class="lead mb-0">Investigación, comunicación y análisis del espacio público</p>
-    </div>
+<header class="title">
+  <div><p class="label">Comunicación · Universidad Nacional de Córdoba</p><h1>Investigación<br>y docencia<span class="period">.</span></h1></div>
+  <div>
+    <p>Investigo cómo se forman las opiniones. Me interesa lo que pasa entre una noticia, una charla en casa y una discusión en el aula. ¿A quién le creemos y qué nos hace cambiar de idea?</p>
+    <nav class="local-nav" aria-label="Actividad académica">
+      <a href="#en-curso">Formación {{ flecha('down') }}</a>
+      <a href="#docencia">En el aula {{ flecha('down') }}</a>
+      <a href="#equipos">Equipos {{ flecha('down') }}</a>
+      <a href="#publicaciones">Producciones {{ flecha('down') }}</a>
+    </nav>
+  </div>
 </header>
-
-<!-- Introducción -->
-<section class="py-5">
-    <div class="container px-5">
-        <div class="row justify-content-center">
-            <div class="col-lg-9">
-                <p class="fs-5">
-                    Desde 2017 participo como <strong>investigador en comunicación</strong>, presentando trabajos en congresos, publicaciones académicas y libros colectivos.
-                    Mis temas de interés giran en torno a <strong>la producción de contenidos, los medios de comunicación, las prácticas culturales y el espacio público</strong>.
-                </p>
-                <p class="fs-5">
-                    En los últimos años, he comenzado a <strong>explorar los consumos digitales y las transformaciones sociotécnicas</strong> vinculadas a internet, las redes sociales y la cultura de datos.
-                </p>
-                <p class="fs-5">
-                    A continuación, comparto algunas publicaciones disponibles en línea.
-                </p>
-            </div>
-        </div>
-    </div>
+<section class="feature blue research-feature" id="en-curso">
+  <div>
+    <p class="label">Formación · Tesis en curso</p>
+    <h2>¿A qué le llaman política los adolescentes?</h2>
+    <p class="degree">Doctorado en Estudios Sociales de América Latina<br>Centro de Estudios Avanzados · UNC</p>
+  </div>
+  <div>
+    <p>En mi tesis doctoral estudio cómo los jóvenes de 15 a 18 años de la ciudad de Córdoba cuentan sus experiencias y cuáles reconocen como políticas. Me interesa qué lugar ocupan en esos relatos la escuela, la familia, los medios y las plataformas digitales.</p>
+    <p>El doctorado me ayuda a formular mejores preguntas. En una entrevista puedo empezar por una discusión entre amigos y preguntar después si la llamarían política. En mi trabajo como comunicador, esa forma de escuchar me ayuda a entender qué significa un mismo tema para públicos distintos.</p>
+  </div>
 </section>
-
-<!-- Artículos -->
-<section class="py-3 bg-light">
-    <div class="container px-5">
-        <div class="row gy-4">
-
-            <!-- Artículo 1 -->
-            <div class="col-md-6">
-                <div class="card shadow-sm h-100">
-                    <div class="card-body">
-                        <h5 class="card-title">Procesos de subjetivación y carácter de la conflictividad laboral</h5>
-                        <p class="card-text">Análisis en medios cooperativos sobre tensiones internas/externas en el accionar laboral.</p>
-                        <a href="https://ica.bdigital.uncu.edu.ar/fichas.php?idobjeto=17036" target="_blank" class="btn btn-outline-primary">🔗 Leer artículo</a>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Artículo 2 -->
-            <div class="col-md-6">
-                <div class="card shadow-sm h-100">
-                    <div class="card-body">
-                        <h5 class="card-title">Investigación sobre tecnologías, trabajo e innovación</h5>
-                        <p class="card-text">Participación en proyecto sobre contranarrativas y colectivos mediáticos de Córdoba.</p>
-                        <a href="https://sociales.unc.edu.ar/sites/default/files/pogabatedaga24.pdf" target="_blank" class="btn btn-outline-primary">🔗 Ver proyecto</a>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Artículo 3 -->
-            <div class="col-md-6">
-                <div class="card shadow-sm h-100">
-                    <div class="card-body">
-                        <h5 class="card-title">De la resistencia a la autoexplotación laboral</h5>
-                        <p class="card-text">Capítulo del libro "Dilemas de la producción", en coautoría con Nidia Abatedaga.</p>
-                        <a href="http://biblio.unvm.edu.ar/opac_css/index.php?lvl=cmspage&pageid=9&id_notice=39855" target="_blank" class="btn btn-outline-primary">🔗 Ver capítulo</a>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Artículo 4 -->
-            <div class="col-md-6">
-                <div class="card shadow-sm h-100">
-                    <div class="card-body">
-                        <h5 class="card-title">El espacio público contrahegemónico</h5>
-                        <p class="card-text">Análisis sobre comunicación comunitaria y circulación de contenidos alternativos.</p>
-                        <a href="http://www.wuranga.com.ar/images/propios/36_propios_Reivindicar_el_cambio%20_ALAIC_Huvaiti_ediciones.pdf" target="_blank" class="btn btn-outline-primary">🔗 Leer publicación</a>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Artículo 5 -->
-            <div class="col-md-6">
-                <div class="card shadow-sm h-100">
-                    <div class="card-body">
-                        <h5 class="card-title">Comunicación y trabajo en el espacio público</h5>
-                        <p class="card-text">Estudio desde la economía política de la comunicación en organizaciones autogestionadas.</p>
-                        <a href="https://repositoriosdigitales.mincyt.gob.ar/vufind/Record/RDUUNC_7fb375eb57532efc5955b4df0f874be2" target="_blank" class="btn btn-outline-primary">🔗 Leer investigación</a>
-                    </div>
-                </div>
-            </div>
-
-        </div>
-    </div>
+<section class="block split" id="docencia">
+  <div><p class="label">Universidad y escuela secundaria</p><h2>En el aula</h2></div>
+  <div class="prose">
+    <p>La pregunta de mi tesis nació en la escuela secundaria, donde enseño comunicación, cultura y sociedad. Algunos estudiantes decían que la política les interesaba poco. Al conversar sobre una noticia o un video de TikTok, esos mismos estudiantes tenían mucho que decir sobre los asuntos públicos.</p>
+    <p>En la Facultad de Ciencias de la Comunicación de la UNC doy clases de Teorías Sociológicas I y II. También acompaño y evalúo trabajos finales de grado. Una parte central de esa tarea es ayudar a transformar una inquietud en una pregunta que se pueda investigar.</p>
+  </div>
 </section>
-
+<section class="block" id="equipos">
+  <div class="section-head"><h2>Equipos de investigación</h2></div>
+  <article class="stage">
+    <div>
+      <p class="label">Desde 2024 · CEA, UNC</p>
+      <h3>Tecnología, trabajo y contranarrativas</h3>
+      <a class="text-link repertoire" href="https://sociales.unc.edu.ar/sites/default/files/pogabatedaga24.pdf#page=2" target="_blank" rel="noopener noreferrer">Programa e integrantes de la UNC {{ flecha() }}</a>
+    </div>
+    <div class="prose">
+      <p>Integro el programa que dirige Nidia Abatedaga y codirige Silvina Buffa. Estudiamos cómo las organizaciones comunitarias y los colectivos de medios de Córdoba usan la tecnología para contar sus propias historias y discutir las versiones que circulan sobre ellos.</p>
+      <p>También participo en <strong>Tramas narrativas</strong>, un proyecto de la línea Consolidar de la SECyT de la UNC. Allí investigamos cómo se organizan esos grupos en redes para llevar sus temas al debate público.</p>
+    </div>
+  </article>
+  <article class="stage">
+    <div><p class="label">Recorrido en la UNC</p><h3>Proyectos anteriores</h3></div>
+    <ul class="research-list">
+      <li><span class="label">2018 a 2021</span><p>Comunicación e identidades laborales en medios y organizaciones autogestionadas.</p></li>
+      <li><span class="label">2014 a 2016</span><p>Violencias y espacio urbano en Córdoba desde una perspectiva etnográfica.</p></li>
+      <li><span class="label">2011 a 2012</span><p>Integré dos proyectos, uno sobre las movilizaciones sociales en Córdoba y otro sobre las representaciones sociales en el cine argentino.</p></li>
+    </ul>
+  </article>
+</section>
+<section class="block" id="publicaciones">
+  <div class="section-head">
+    <h2>Producciones académicas</h2>
+    <p>Una selección de capítulos, artículos y ponencias que escribí en coautoría sobre cine argentino, comunicación comunitaria y trabajo en medios autogestionados.</p>
+  </div>
+  {{ publicaciones() }}
+</section>
+{{ recorrido('sobre_mi') }}
 {% endblock %}

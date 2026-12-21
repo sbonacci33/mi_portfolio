@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% from 'componentes/utiles.html' import notas, externos_cucha, recorrido with context %}
+{% block content %}
+<header class="title">
+  <div><p class="label">Cuchá · Proyecto editorial</p><h1>Notas y<br>entrevistas<span class="period">.</span></h1></div>
+  <div><p>En Cuchá, el medio digital que cofundé en Córdoba, escribo sobre cultura, memoria e investigación social. Estas notas nacieron de entrevistas, fuentes históricas y estudios de la UNC.</p>
+    {{ externos_cucha() }}
+  </div>
+</header>
+<section class="collection" aria-label="Notas publicadas en Cuchá">{{ notas() }}</section>
+{{ recorrido('cucha') }}
+{% endblock %}
